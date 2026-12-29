@@ -624,11 +624,10 @@
 
       <!-- TAB 1: AI PROJECT GENERATOR + LANDING + FORM BUILDER -->
       <div id="adminTabLanding">
-        <!-- Project & AI Auto-Generator Box -->
         <div class="designer-box" style="background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%); border-color: #a5b4fc;">
           <h3 style="margin:0 0 6px; font-size:1.05rem; color:#3730a3;">🤖 ตั้งชื่อโครงการ & ให้ AI สร้างเนื้อหา + ข้อสอบ 20 ข้ออัตโนมัติ</h3>
           <div class="hint" style="margin-bottom:10px; color:#334155;">
-            ระบุชื่อโครงการหรือวันสำคัญ (เช่น <code>วันเด็กแห่งชาติ</code>, <code>วันคริสต์มาส</code>, <code>วันสุนทรภู่</code>, <code>วันภาษาไทยแห่งชาติ</code>) ระบบจะสร้างแท็บชีต <code>[ชื่อโครงการ]_ผลสอบ</code> และใช้ AI เขียนเนื้อหา + ออกข้อสอบ 20 ข้อให้อัตโนมัติ (แก้ไขทีหลังได้ทั้งหมด)
+            ระบุชื่อโครงการหรือวันสำคัญ (เช่น <code>วันเด็กแห่งชาติ</code>, <code>วันครู</code>, <code>วันคริสต์มาส</code>, <code>วันสุนทรภู่</code>) ระบบจะสร้างแท็บชีต <code>[ชื่อโครงการ]_ผลสอบ</code> และใช้ AI เขียนเนื้อหา + ออกข้อสอบ 20 ข้อให้อัตโนมัติ (แก้ไขทีหลังได้ทั้งหมด)
           </div>
 
           <div style="font-size:0.85rem; margin-bottom:10px; background:#fff; padding:8px 12px; border-radius:10px; border:1px solid #cbd5e1;">
@@ -638,17 +637,16 @@
           <div class="form-group" style="margin-bottom:10px;">
             <label>ชื่อโครงการ / ชื่อวันสำคัญ</label>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <input type="text" id="newProjectSheetInput" placeholder="เช่น วันเด็กแห่งชาติ_2570 หรือ 25-12-2569_วันคริสต์มาส" style="flex:1; min-width:180px; background:#fff;" />
+              <input type="text" id="newProjectSheetInput" placeholder="เช่น 16-01-2570_วันครู หรือ วันเด็กแห่งชาติ" style="flex:1; min-width:180px; background:#fff;" />
               <button type="button" class="btn btn-outline btn-sm" onclick="fillTodayPrefix()">📅 เติมวันที่วันนี้</button>
             </div>
           </div>
 
           <div class="form-group" style="margin-bottom:10px;">
             <label style="font-size:0.85rem;">คำแนะนำเพิ่มเติมให้ AI (ไม่บังคับ)</label>
-            <input type="text" id="aiExtraNote" placeholder="เช่น เน้นเนื้อหาอ่านง่ายสำหรับนักศึกษา กศน. / ประชาชนทั่วไป" style="background:#fff;" />
+            <input type="text" id="aiExtraNote" placeholder="เช่น เน้นเนื้อหาอ่านง่ายสำหรับนักศึกษา สกร. / ประชาชนทั่วไป" style="background:#fff;" />
           </div>
 
-          <!-- Inline API Key box (shown if key not yet saved) -->
           <div id="inlineAiKeyBox" class="form-group" style="background:#fff; padding:10px 12px; border-radius:10px; border:1px dashed #818cf8;">
             <label style="font-size:0.84rem;">🔑 Gemini API Key (<a href="https://aistudio.google.com/apikey" target="_blank" style="color:#4338ca;">คลิกขอคีย์ฟรีที่นี่</a>)</label>
             <input type="password" id="inlineGeminiKey" placeholder="วาง AIza... (ระบบจะจำไว้ใน Google Sheets อย่างปลอดภัย)" />
@@ -943,7 +941,7 @@
           </div>
           <div class="form-group">
             <label>โมเดล AI</label>
-            <input type="text" id="cfgGeminiModel" placeholder="gemini-4-hydrogen" />
+            <input type="text" id="cfgGeminiModel" placeholder="gemini-3.8-flash" />
           </div>
         </div>
 
@@ -1039,7 +1037,8 @@
 
   const LOCAL_FALLBACK_CFG = {
     activeProjectSheet: "",
-    geminiModel: "gemini-4-hydrogen",
+    geminiApiKey: "",
+    geminiModel: "gemini-3.8-flash",
     hasGeminiKey: false,
     title: "กิจกรรมส่งเสริมการอ่านออนไลน์ และแบบทดสอบความรู้ (20 ข้อ)",
     desc: "คำชี้แจง\n1. กิจกรรมส่งเสริมการอ่านผ่านระบบออนไลน์เป็นส่วนหนึ่งของงานการเรียนรู้ตลอดชีวิต\n2. ผู้เข้าร่วมกิจกรรมจะต้องทำแบบทดสอบ 20 ข้อ ผ่านเกณฑ์ที่กำหนด และทำแบบประเมินความพึงพอใจ จากนั้นจะได้รับเกียรติบัตรทันทีบนหน้าจอ",
@@ -1238,9 +1237,6 @@
     if (String(body.pin) !== String(lsCfg.adminPin)) return { ok: false, error: "รหัสผ่านแอดมินไม่ถูกต้อง" };
     if (body.action === "adminLogin") {
       return { ok: true, config: lsCfg, assets: lsAssets, questions: lsQs, submissions: lsSubs, evaluations: lsEvals, projectSheets: [""] };
-    }
-    if (body.action === "adminGenerateWithAI") {
-      return { ok: false, error: "ระบบ AI ต้องเชื่อมต่อกับ Google Apps Script ออนไลน์ก่อนจึงจะเรียก Gemini AI ได้" };
     }
     if (body.action === "adminCreateProjectSheet" || body.action === "adminSwitchProjectSheet") {
       return { ok: true, activeProjectSheet: body.projectName || "", submissions: lsSubs, evaluations: lsEvals, projectSheets: ["", body.projectName || ""].filter(Boolean) };
@@ -2157,7 +2153,7 @@
     showView("viewRegister");
   }
 
-  /* ================= ADMIN PANEL & AI GENERATOR ================= */
+  /* ================= ADMIN PANEL & DIRECT GEMINI AI ================= */
   async function openAdminGate() {
     const pin = prompt("กรอกรหัสผ่านแอดมิน (ค่าเริ่มต้น: 1234)");
     if (pin === null) return;
@@ -2218,18 +2214,108 @@
     document.getElementById("newProjectSheetInput").value = `${dd}-${mm}-${yyyy}_${cur || "วันสำคัญ"}`;
   }
 
+  async function callGeminiDirectFromBrowser(apiKey, preferredModel, projectName, extraNote, qCount) {
+    const modelsToTry = [];
+    if (preferredModel) modelsToTry.push(preferredModel);
+    ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-flash-latest"].forEach((m) => {
+      if (modelsToTry.indexOf(m) === -1) modelsToTry.push(m);
+    });
+
+    const promptText =
+      `คุณคือผู้เชี่ยวชาญด้านการศึกษาและห้องสมุดประชาชนประเทศไทย\n` +
+      `จงสร้างชุดกิจกรรมส่งเสริมการอ่านออนไลน์และแบบทดสอบสำหรับโครงการชื่อ: "${projectName}"\n` +
+      (extraNote ? `คำแนะนำเพิ่มเติมจากแอดมิน: ${extraNote}\n` : "") +
+      `กรุณาตอบกลับเป็น JSON ตามโครงสร้างนี้เท่านั้น:\n` +
+      `1. "title": ชื่อกิจกรรมภาษาไทยที่สุภาพ น่าสนใจ และสอดคล้องกับ "${projectName}"\n` +
+      `2. "desc": คำชี้แจงสั้นๆ และ "สรุปเนื้อหาสาระความรู้" เรื่อง "${projectName}" (แบ่งเป็นหัวข้อชัดเจน อ่านเข้าใจง่าย ความยาวประมาณ 4-6 ย่อหน้า เพื่อให้ผู้เรียนอ่านจบแล้วนำไปตอบข้อสอบได้ครบทุกข้อ)\n` +
+      `3. "questions": อาเรย์ข้อสอบปรนัย 4 ตัวเลือก จำนวน ${qCount} ข้อ พอดี ที่ตอบได้จากเนื้อหาความรู้เรื่องนี้ โดยแต่ละข้อมี {"q": "โจทย์คำถาม (ไม่ต้องใส่คำว่า ข้อที่ 1:)", "opts": ["ตัวเลือก ก", "ตัวเลือก ข", "ตัวเลือก ค", "ตัวเลือก ง"], "ans": 0} โดย "ans" เป็นตัวเลข 0, 1, 2 หรือ 3 เท่านั้น และกระจายตำแหน่งคำตอบที่ถูกต้องให้หลากหลาย`;
+
+    const payload = {
+      contents: [{ parts: [{ text: promptText }] }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        temperature: 0.7,
+        maxOutputTokens: 8192
+      }
+    };
+
+    let lastErr = "";
+    for (let i = 0; i < modelsToTry.length; i++) {
+      const model = modelsToTry[i];
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const txt = await resp.text();
+      if (resp.ok) {
+        let dataJson = {};
+        try { dataJson = JSON.parse(txt); } catch (e) { lastErr = "JSON parse error"; continue; }
+        let rawText = "";
+        if (dataJson.candidates && dataJson.candidates[0] && dataJson.candidates[0].content && dataJson.candidates[0].content.parts) {
+          rawText = dataJson.candidates[0].content.parts.map((p) => p.text || "").join("");
+        }
+        rawText = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+
+        try {
+          const parsed = JSON.parse(rawText);
+          if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+            const normalizedQs = parsed.questions.slice(0, qCount).map((item, idx) => {
+              const opts = Array.isArray(item.opts) ? item.opts.slice(0, 4).map(String) : ["ก", "ข", "ค", "ง"];
+              while (opts.length < 4) opts.push("-");
+              let ans = Number(item.ans);
+              if (isNaN(ans) || ans < 0 || ans > 3) ans = 0;
+              return {
+                id: `q_ai_${Date.now()}_${idx}`,
+                q: String(item.q || `คำถามข้อที่ ${idx + 1}`).replace(/^ข้อ(?:ที่)?\s*\d+\s*[:.)\-]?\s*/i, "").trim(),
+                opts,
+                ans
+              };
+            });
+            return {
+              ok: true,
+              modelUsed: model,
+              title: String(parsed.title || `กิจกรรมส่งเสริมการอ่านออนไลน์ เรื่อง ${projectName}`),
+              desc: String(parsed.desc || ""),
+              questions: normalizedQs
+            };
+          }
+          lastErr = "AI ส่งข้อมูลกลับมาไม่ครบโครงสร้าง";
+        } catch (parseErr) {
+          lastErr = "ไม่สามารถอ่านรูปแบบ JSON จาก AI ได้: " + parseErr.message;
+        }
+      } else {
+        lastErr = `Model ${model} (${resp.status}): ${txt.substring(0, 220)}`;
+        if (resp.status === 400 || resp.status === 401 || resp.status === 403) {
+          if (txt.toLowerCase().includes("api key") || resp.status === 401 || resp.status === 403) {
+            throw new Error("Gemini API Key ไม่ถูกต้องหรือยังไม่เปิดสิทธิ์ กรุณาตรวจสอบคีย์จาก Google AI Studio");
+          }
+        }
+      }
+    }
+    throw new Error(lastErr || "ไม่สามารถติดต่อ Gemini AI ได้");
+  }
+
   async function generateProjectWithAI() {
     const projectName = document.getElementById("newProjectSheetInput").value.trim();
     const extraNote = document.getElementById("aiExtraNote").value.trim();
     const inlineKey = document.getElementById("inlineGeminiKey").value.trim();
     const settingsKey = document.getElementById("cfgGeminiKey").value.trim();
-    const apiKey = inlineKey || settingsKey;
-    const model = document.getElementById("cfgGeminiModel").value.trim() || config.geminiModel || "gemini-4-hydrogen";
+    const apiKey = inlineKey || settingsKey || config.geminiApiKey || "";
+    const model = document.getElementById("cfgGeminiModel").value.trim() || config.geminiModel || "gemini-3.8-flash";
     const qCount = Number(document.getElementById("cfgQuizLimit").value) || 20;
 
     if (!projectName) {
-      alert("กรุณาพิมพ์ชื่อโครงการหรือวันสำคัญก่อน (เช่น วันเด็กแห่งชาติ หรือ วันคริสต์มาส)");
+      alert("กรุณาพิมพ์ชื่อโครงการหรือวันสำคัญก่อน (เช่น วันครู หรือ วันเด็กแห่งชาติ)");
       document.getElementById("newProjectSheetInput").focus();
+      return;
+    }
+
+    if (!apiKey) {
+      alert("กรุณาวาง Gemini API Key ในช่องด้านบนก่อนใช้งาน (ขอคีย์ฟรีได้ที่ Google AI Studio)");
+      document.getElementById("inlineGeminiKey").focus();
       return;
     }
 
@@ -2237,38 +2323,56 @@
       return;
     }
 
-    setLoading(true, `🤖 กำลังให้ AI ออกแบบเนื้อหาและข้อสอบ ${qCount} ข้อ เรื่อง "${projectName}" (รอสักครู่ ~5-10 วินาที)...`);
+    setLoading(true, `🤖 กำลังให้ AI ออกแบบเนื้อหาและข้อสอบ ${qCount} ข้อ เรื่อง "${projectName}"...`);
     try {
-      const res = await callBackend({
-        action: "adminGenerateWithAI",
+      // 1) เรียก Gemini AI โดยตรงจากเบราว์เซอร์ (ไม่ติด Timeout/Permission ของ Apps Script)
+      const aiRes = await callGeminiDirectFromBrowser(apiKey, model, projectName, extraNote, qCount);
+
+      // 2) สร้างชีตโครงการใน Google Sheets
+      setLoading(true, "📂 กำลังสร้างแท็บชีตโครงการใน Google Sheets...");
+      const sheetRes = await callBackend({
+        action: "adminCreateProjectSheet",
         pin: adminPinSession,
-        projectName,
-        extraNote,
-        apiKey,
-        model,
-        qCount,
-        createSheet: true,
-        clientUrl: getClientBaseUrl()
+        projectName
       });
+      if (!sheetRes || !sheetRes.ok) throw new Error((sheetRes && sheetRes.error) || "สร้างชีตไม่สำเร็จ");
 
-      if (!res || !res.ok) {
-        if (res && res.needApiKey) {
-          document.getElementById("inlineAiKeyBox").scrollIntoView({ behavior: "smooth", block: "center" });
+      // 3) บันทึกชื่อกิจกรรม เนื้อหา และคีย์ AI ลง Config
+      setLoading(true, "💾 กำลังบันทึกเนื้อหาและข้อสอบ 20 ข้อลง Google Sheets...");
+      const cfgRes = await callBackend({
+        action: "adminSaveConfig",
+        pin: adminPinSession,
+        clientUrl: getClientBaseUrl(),
+        config: {
+          activeProjectSheet: sheetRes.activeProjectSheet,
+          title: aiRes.title,
+          desc: aiRes.desc,
+          quizLimit: String(aiRes.questions.length),
+          geminiApiKey: apiKey,
+          geminiModel: aiRes.modelUsed
         }
-        alert((res && res.error) || "สร้างด้วย AI ไม่สำเร็จ");
-        return;
-      }
+      });
+      if (!cfgRes || !cfgRes.ok) throw new Error((cfgRes && cfgRes.error) || "บันทึกตั้งค่าไม่สำเร็จ");
 
-      config = Object.assign({}, config, res.config);
-      questions = res.questions || [];
-      submissions = res.submissions || [];
-      evaluations = res.evaluations || [];
-      projectSheets = res.projectSheets || [""];
+      // 4) บันทึกข้อสอบ 20 ข้อลงชีต Questions
+      const qRes = await callBackend({
+        action: "adminSaveQuestions",
+        pin: adminPinSession,
+        questions: aiRes.questions
+      });
+      if (!qRes || !qRes.ok) throw new Error((qRes && qRes.error) || "บันทึกข้อสอบไม่สำเร็จ");
+
+      config = Object.assign({}, config, cfgRes.config);
+      questions = qRes.questions || aiRes.questions;
+      submissions = sheetRes.submissions || [];
+      evaluations = sheetRes.evaluations || [];
+      projectSheets = sheetRes.projectSheets || [""];
       document.getElementById("inlineGeminiKey").value = "";
       document.getElementById("cfgGeminiKey").value = "";
 
       populateAdminInputs();
-      alert(`✅ สำเร็จ! สร้างชีต "${config.activeProjectSheet}_ผลสอบ" พร้อมเนื้อหาและข้อสอบ ${questions.length} ข้อ (โดย ${res.modelUsed}) เรียบร้อยแล้ว\n\nคุณสามารถตรวจสอบหรือแก้ไขเนื้อหาและข้อสอบด้านล่างได้ทันที`);
+      syncLandingAndForm();
+      alert(`✅ สำเร็จ!\nสร้างชีต "${config.activeProjectSheet}_ผลสอบ" พร้อมเนื้อหาและข้อสอบ ${questions.length} ข้อ (โดย ${aiRes.modelUsed}) เรียบร้อยแล้ว\n\nคุณสามารถแก้ไขเนื้อหาและข้อสอบด้านล่างได้ทันที`);
     } catch (err) {
       alert("เกิดข้อผิดพลาดในการเรียก AI: " + err.message);
     } finally {
@@ -2344,7 +2448,7 @@
     document.getElementById("cfgGeminiKeyHint").textContent = hasKey
       ? "✅ มีคีย์บันทึกอยู่ใน Google Sheets แล้ว (เว้นว่างไว้หากใช้คีย์เดิม)"
       : "ขอรับ API Key ฟรีได้ที่ Google AI Studio";
-    document.getElementById("cfgGeminiModel").value = config.geminiModel || "gemini-4-hydrogen";
+    document.getElementById("cfgGeminiModel").value = config.geminiModel || "gemini-3.8-flash";
 
     renderProjectSelectors();
 
@@ -2924,7 +3028,7 @@
     const newGeminiKey = document.getElementById("cfgGeminiKey").value.trim() || document.getElementById("inlineGeminiKey").value.trim();
     const obj = {
       activeProjectSheet: config.activeProjectSheet || "",
-      geminiModel: document.getElementById("cfgGeminiModel").value.trim() || "gemini-4-hydrogen",
+      geminiModel: document.getElementById("cfgGeminiModel").value.trim() || "gemini-3.8-flash",
       title: document.getElementById("cfgTitle").value.trim() || config.title,
       org: document.getElementById("cfgOrg").value.trim() || config.org,
       desc: document.getElementById("cfgDesc").value,
