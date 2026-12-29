@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -63,7 +62,7 @@
       gap: 8px;
       font-weight: 700;
       font-size: 0.92rem;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(10px);
       padding: 7px 14px;
       border-radius: 999px;
@@ -92,21 +91,18 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .btn-admin-toggle:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1); }
 
-    /* Stepper Indicator */
     .stepper {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-bottom: 14px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(8px);
       padding: 8px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.85);
     }
     .step-item {
       text-align: center;
@@ -122,10 +118,7 @@
       color: #ffffff;
       box-shadow: 0 3px 10px rgba(67, 56, 202, 0.28);
     }
-    .step-item.done {
-      background: var(--success-bg);
-      color: #065f46;
-    }
+    .step-item.done { background: var(--success-bg); color: #065f46; }
 
     .card {
       background: var(--card);
@@ -134,7 +127,7 @@
       box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.08);
       margin-bottom: 16px;
       border: 1px solid rgba(226, 232, 240, 0.9);
-      animation: fadeSlide 0.28s ease;
+      animation: fadeSlide 0.25s ease;
     }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(6px); }
@@ -143,7 +136,7 @@
 
     .hero-card { border-top: 8px solid var(--primary); }
     .hero-logo { max-height: 62px; max-width: 170px; object-fit: contain; margin-bottom: 12px; display: block; }
-    .hero-card h1 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; color: #0f172a; letter-spacing: -0.01em; }
+    .hero-card h1 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; color: #0f172a; }
     .hero-desc { font-size: 0.94rem; color: #334155; white-space: pre-line; word-break: break-word; }
 
     .infographic-wrap { margin-top: 16px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
@@ -173,7 +166,7 @@
     label { display: block; font-weight: 600; font-size: 0.94rem; margin-bottom: 6px; color: #1e293b; }
     .required { color: var(--danger); }
 
-    input[type="text"], input[type="email"], input[type="number"], select, textarea {
+    input[type="text"], input[type="email"], input[type="number"], input[type="password"], select, textarea {
       width: 100%;
       padding: 12px 14px;
       font-size: 1rem;
@@ -260,11 +253,12 @@
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.15s, opacity 0.15s, box-shadow 0.15s;
+      transition: transform 0.15s, opacity 0.15s;
     }
     .btn:active { transform: scale(0.99); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #ffffff; box-shadow: 0 4px 14px rgba(67, 56, 202, 0.25); }
+    .btn-ai { background: linear-gradient(135deg, #6d28d9 0%, #2563eb 100%); color: #ffffff; box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28); }
     .btn-success { background: var(--success); color: #ffffff; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25); }
     .btn-outline { background: #ffffff; color: var(--text); border: 1.5px solid #cbd5e1; }
     .btn-danger { background: var(--danger); color: #ffffff; }
@@ -281,7 +275,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-chip:hover { background: #cbd5e1; }
 
     .sticky-progress {
       position: sticky;
@@ -314,9 +307,7 @@
       border-radius: 12px;
       cursor: pointer;
       background: #ffffff;
-      transition: 0.15s;
     }
-    .option-item:hover { border-color: #a5b4fc; background: #f8fafc; }
     .option-item.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 500; }
     .option-item input[type="radio"] { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
 
@@ -389,7 +380,7 @@
     .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .admin-q-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #f8fafc; }
     .admin-q-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-    .submission-item { border-bottom: 1px solid #e2e8f0; padding: 10px 0; font-size: 0.88rem; }
+    .submission-item { border-bottom: 1px solid #e2e8f0; padding: 12px 0; font-size: 0.88rem; }
 
     .designer-box {
       border: 1px solid var(--border);
@@ -432,7 +423,7 @@
     .loading-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(4px);
       z-index: 999;
       display: flex;
@@ -488,7 +479,7 @@
     <div class="step-item" id="st4">4. เกียรติบัตร</div>
   </div>
 
-  <!-- VIEW 1: REGISTER -->
+  <!-- VIEW 1: REGISTER & CERTIFICATE LOOKUP -->
   <div id="viewRegister">
     <div class="card hero-card" id="heroCardBox">
       <img id="heroLogoImg" class="hero-logo hidden" alt="Logo" />
@@ -520,6 +511,23 @@
         <div id="duplicateNoticeBox" class="notice-box hidden"></div>
         <button type="submit" class="btn btn-primary" id="btnStartQuiz">เริ่มทำแบบทดสอบ →</button>
       </form>
+    </div>
+
+    <!-- Self-service Certificate Lookup from Google Sheets -->
+    <div class="card" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);">
+      <details id="certLookupDetails">
+        <summary style="cursor:pointer; font-weight:700; color:var(--primary);">
+          🏅 เคยสอบผ่านแล้ว? ค้นหา / ดาวน์โหลดเกียรติบัตรจากฐานข้อมูลชีต
+        </summary>
+        <div style="margin-top:12px;">
+          <div class="hint" style="margin-bottom:8px;">กรอกรหัสนักศึกษา 10 หลัก หรือ ชื่อ-นามสกุล เพื่อค้นหาเกียรติบัตรที่บันทึกไว้ใน Google Sheets</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="lookupCertInput" placeholder="เช่น 6812345678 หรือ สมชาย" style="flex:1; min-width:180px; background:#fff;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="searchCertFromSheets()">🔍 ค้นหา</button>
+          </div>
+          <div id="lookupCertResults" style="margin-top:12px;"></div>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -606,46 +614,67 @@
       </div>
 
       <div class="admin-tabs">
-        <button type="button" class="tab-btn active" onclick="switchAdminTab('landing', this)">1. หน้าแรก & โครงการ</button>
+        <button type="button" class="tab-btn active" onclick="switchAdminTab('landing', this)">1. หน้าแรก & AI โครงการ</button>
         <button type="button" class="tab-btn" onclick="switchAdminTab('cert', this)">2. ประกาศฯ (<span id="adminLayerCount">4</span>)</button>
         <button type="button" class="tab-btn" onclick="switchAdminTab('questions', this)">3. ข้อสอบ (<span id="adminQCount">20</span>)</button>
         <button type="button" class="tab-btn" onclick="switchAdminTab('eval', this)">4. แบบประเมิน (<span id="adminEvalCount">4</span>)</button>
-        <button type="button" class="tab-btn" onclick="switchAdminTab('settings', this)">5. กติกา & สุ่มข้อ</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('settings', this)">5. กติกา & AI Key</button>
         <button type="button" class="tab-btn" onclick="switchAdminTab('results', this)">6. ผลสอบ (<span id="adminSubCount">0</span>)</button>
       </div>
 
-      <!-- TAB 1: PROJECT SHEET + LANDING + FORM BUILDER -->
+      <!-- TAB 1: AI PROJECT GENERATOR + LANDING + FORM BUILDER -->
       <div id="adminTabLanding">
-        <!-- Project Sheet Generator Box -->
-        <div class="designer-box" style="background:#ecfdf5; border-color:#6ee7b7;">
-          <h3 style="margin:0 0 6px; font-size:1rem; color:#065f46;">📂 จัดการชีตเก็บผลตามโครงการ / วันที่</h3>
-          <div class="hint" style="margin-bottom:10px; color:#065f46;">
-            เมื่อจัดโครงการใหม่ สามารถตั้งชื่อชีตหรือใส่วันที่ เพื่อสร้างแท็บ <code>[ชื่อโครงการ]_ผลสอบ</code> และ <code>[ชื่อโครงการ]_ประเมิน</code> แยกเก็บไว้ใน Google Sheets ไม่ปะปนกับโครงการอื่น
+        <!-- Project & AI Auto-Generator Box -->
+        <div class="designer-box" style="background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%); border-color: #a5b4fc;">
+          <h3 style="margin:0 0 6px; font-size:1.05rem; color:#3730a3;">🤖 ตั้งชื่อโครงการ & ให้ AI สร้างเนื้อหา + ข้อสอบ 20 ข้ออัตโนมัติ</h3>
+          <div class="hint" style="margin-bottom:10px; color:#334155;">
+            ระบุชื่อโครงการหรือวันสำคัญ (เช่น <code>วันเด็กแห่งชาติ</code>, <code>วันคริสต์มาส</code>, <code>วันสุนทรภู่</code>, <code>วันภาษาไทยแห่งชาติ</code>) ระบบจะสร้างแท็บชีต <code>[ชื่อโครงการ]_ผลสอบ</code> และใช้ AI เขียนเนื้อหา + ออกข้อสอบ 20 ข้อให้อัตโนมัติ (แก้ไขทีหลังได้ทั้งหมด)
           </div>
-          <div style="font-size:0.86rem; margin-bottom:8px;">
-            ชีตที่ใช้งานอยู่ปัจจุบัน: <strong id="activeProjectLabel" style="color:#047857;">Submissions / Evaluations (ค่าเริ่มต้น)</strong>
+
+          <div style="font-size:0.85rem; margin-bottom:10px; background:#fff; padding:8px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+            ชีตที่ใช้งานอยู่ปัจจุบัน: <strong id="activeProjectLabel" style="color:#047857;">Submissions / Evaluations</strong>
           </div>
+
           <div class="form-group" style="margin-bottom:10px;">
-            <label>ตั้งชื่อชีตโครงการใหม่ (หรือแก้ไขชื่อชีต)</label>
+            <label>ชื่อโครงการ / ชื่อวันสำคัญ</label>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <input type="text" id="newProjectSheetInput" placeholder="เช่น 25-12-2569_วันคริสต์มาส" style="flex:1; min-width:180px; background:#fff;" />
+              <input type="text" id="newProjectSheetInput" placeholder="เช่น วันเด็กแห่งชาติ_2570 หรือ 25-12-2569_วันคริสต์มาส" style="flex:1; min-width:180px; background:#fff;" />
               <button type="button" class="btn btn-outline btn-sm" onclick="fillTodayPrefix()">📅 เติมวันที่วันนี้</button>
             </div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-success btn-sm" style="flex:1;" onclick="createAndUseProjectSheet()">✨ สร้างและสลับไปใช้ชีตนี้ทันที</button>
+
+          <div class="form-group" style="margin-bottom:10px;">
+            <label style="font-size:0.85rem;">คำแนะนำเพิ่มเติมให้ AI (ไม่บังคับ)</label>
+            <input type="text" id="aiExtraNote" placeholder="เช่น เน้นเนื้อหาอ่านง่ายสำหรับนักศึกษา กศน. / ประชาชนทั่วไป" style="background:#fff;" />
           </div>
-          <div id="switchProjectWrap" style="margin-top:10px;" class="hidden">
+
+          <!-- Inline API Key box (shown if key not yet saved) -->
+          <div id="inlineAiKeyBox" class="form-group" style="background:#fff; padding:10px 12px; border-radius:10px; border:1px dashed #818cf8;">
+            <label style="font-size:0.84rem;">🔑 Gemini API Key (<a href="https://aistudio.google.com/apikey" target="_blank" style="color:#4338ca;">คลิกขอคีย์ฟรีที่นี่</a>)</label>
+            <input type="password" id="inlineGeminiKey" placeholder="วาง AIza... (ระบบจะจำไว้ใน Google Sheets อย่างปลอดภัย)" />
+            <div class="hint" id="aiKeyStatusHint">ยังไม่ได้ตั้งค่าคีย์ AI — วางคีย์ 1 ครั้งเพื่อเปิดใช้งานสร้างอัตโนมัติ</div>
+          </div>
+
+          <div class="action-stack" style="margin-top:8px;">
+            <button type="button" class="btn btn-ai" onclick="generateProjectWithAI()">
+              ✨ สร้างชีตโครงการ + ให้ AI สร้างเนื้อหาและข้อสอบ 20 ข้ออัตโนมัติ
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="createAndUseProjectSheet()">
+              📂 สร้างเฉพาะชีตเปล่า (ไม่ให้ AI เปลี่ยนเนื้อหา/ข้อสอบเดิม)
+            </button>
+          </div>
+
+          <div id="switchProjectWrap" style="margin-top:12px;" class="hidden">
             <label style="font-size:0.84rem;">หรือสลับดูชีตโครงการที่มีอยู่แล้ว:</label>
             <select id="existingProjectSelect" onchange="switchProjectSheet(this.value)" style="background:#fff;"></select>
           </div>
         </div>
 
         <div class="designer-box">
-          <h3 style="margin:0 0 10px; font-size:1rem;">🎨 ปรับแต่งหน้าแรกและเนื้อหาความรู้</h3>
+          <h3 style="margin:0 0 10px; font-size:1rem;">🎨 ปรับแต่งหน้าแรกและเนื้อหาความรู้ (แก้ไขหลัง AI สร้างได้)</h3>
           <div class="form-group"><label>ชื่อกิจกรรม / แบบทดสอบ</label><input type="text" id="cfgTitle" /></div>
           <div class="form-group"><label>ชื่อหน่วยงาน</label><input type="text" id="cfgOrg" /></div>
-          <div class="form-group"><label>คำชี้แจง / รายละเอียดหน้าแรก (ใส่ลิงก์ได้)</label><textarea id="cfgDesc" rows="4"></textarea></div>
+          <div class="form-group"><label>คำชี้แจง & เนื้อหาความรู้หน้าแรก (ใส่ลิงก์ได้)</label><textarea id="cfgDesc" rows="6"></textarea></div>
 
           <div class="two-col form-group">
             <div><label>สีพื้นหลังหน้าเว็บ</label><input type="color" id="cfgPageBgColor" /></div>
@@ -903,8 +932,21 @@
         <div id="adminEvalList"></div>
       </div>
 
-      <!-- TAB 5: RULES & SETTINGS -->
+      <!-- TAB 5: RULES & AI SETTINGS -->
       <div id="adminTabSettings" class="hidden">
+        <div class="designer-box" style="background:#f5f3ff;">
+          <h3 style="margin:0 0 8px; font-size:1rem;">🤖 ตั้งค่า Gemini AI</h3>
+          <div class="form-group">
+            <label>Gemini API Key (เว้นว่างไว้หากต้องการใช้คีย์เดิมที่บันทึกไว้)</label>
+            <input type="password" id="cfgGeminiKey" placeholder="AIza..." />
+            <div class="hint" id="cfgGeminiKeyHint">ขอรับ API Key ฟรีได้ที่ Google AI Studio</div>
+          </div>
+          <div class="form-group">
+            <label>โมเดล AI</label>
+            <input type="text" id="cfgGeminiModel" placeholder="gemini-4-hydrogen" />
+          </div>
+        </div>
+
         <div class="form-group">
           <label>จำนวนข้อที่นำมาสอบจริง (ตั้ง 20 หรือ 0 เพื่อใช้ทุกข้อในคลัง)</label>
           <input type="number" id="cfgQuizLimit" min="0" max="500" />
@@ -934,7 +976,7 @@
 
         <div class="form-group"><label>เกณฑ์คะแนนผ่านขั้นต่ำ (%) — ตั้ง 0 เพื่อรับทันทีทุกคน</label><input type="number" id="cfgPassPercent" min="0" max="100" /></div>
         <div class="form-group"><label>รหัสผ่านแอดมิน (PIN)</label><input type="text" id="cfgAdminPin" /></div>
-        <button type="button" class="btn btn-success" onclick="saveAllSettings()">💾 บันทึกกติกาการสอบ</button>
+        <button type="button" class="btn btn-success" onclick="saveAllSettings()">💾 บันทึกกติกาและคีย์ AI</button>
       </div>
 
       <!-- TAB 6: RESULTS & EVALUATIONS -->
@@ -953,7 +995,7 @@
           <button type="button" class="btn btn-danger btn-sm" onclick="clearEvaluations()">ล้างผลประเมิน</button>
         </div>
 
-        <h3 style="font-size:1rem; margin:8px 0;">📊 ประวัติผลสอบ (<span id="resSubLen">0</span>)</h3>
+        <h3 style="font-size:1rem; margin:8px 0;">📊 ประวัติผลสอบ (<span id="resSubLen">0</span>) — กดโหลดเกียรติบัตรรายคนได้</h3>
         <div id="adminResultsList" style="margin-bottom:18px;"></div>
 
         <h3 style="font-size:1rem; margin:8px 0;">📝 ประวัติผลประเมิน (<span id="resEvalLen">0</span>)</h3>
@@ -969,7 +1011,7 @@
   /* =========================================================================
      นำลิงก์ Web App URL (/exec) จาก Google Apps Script มาวางในเครื่องหมายคำพูดด้านล่างนี้
      ========================================================================= */
-  const GAS_API_URL = "https://script.google.com/macros/s/AKfycbxWI2G9bRtyYUcwsoVMiPoqP5nmwX_c_vwDYDR55rZhJwnQfkwD3hiGEyaqXioa3kKdhA/exec";
+  const GAS_API_URL = "";
 
   const LOCAL_FALLBACK_FIELDS = [
     { id: "f_id", label: "รหัสนักศึกษา", hint: "กรอกรหัสนักศึกษาเป็นตัวเลข 10 หลัก", type: "student_id", required: true, allowOther: false, options: [], role: "unique_id" },
@@ -997,6 +1039,8 @@
 
   const LOCAL_FALLBACK_CFG = {
     activeProjectSheet: "",
+    geminiModel: "gemini-4-hydrogen",
+    hasGeminiKey: false,
     title: "กิจกรรมส่งเสริมการอ่านออนไลน์ และแบบทดสอบความรู้ (20 ข้อ)",
     desc: "คำชี้แจง\n1. กิจกรรมส่งเสริมการอ่านผ่านระบบออนไลน์เป็นส่วนหนึ่งของงานการเรียนรู้ตลอดชีวิต\n2. ผู้เข้าร่วมกิจกรรมจะต้องทำแบบทดสอบ 20 ข้อ ผ่านเกณฑ์ที่กำหนด และทำแบบประเมินความพึงพอใจ จากนั้นจะได้รับเกียรติบัตรทันทีบนหน้าจอ",
     org: "ห้องสมุดประชาชนอำเภอคลองหลวง จังหวัดปทุมธานี",
@@ -1069,11 +1113,19 @@
   let latestCertDataUrl = "";
   let isSubmitting = false;
   let cachedPreviousCheck = null;
+  let searchedRecordsCache = [];
   let pendingParsedQCode = [];
 
   const isGASInternal = typeof google !== "undefined" && google.script && google.script.run;
   const isRemoteGAS = Boolean(GAS_API_URL && GAS_API_URL.trim().startsWith("http"));
   const useOnlineDB = isGASInternal || isRemoteGAS;
+
+  function getClientBaseUrl() {
+    if (window.location && window.location.protocol.startsWith("http")) {
+      return window.location.origin + window.location.pathname;
+    }
+    return "";
+  }
 
   /* ================= API BRIDGE ================= */
   function setLoading(show, text) {
@@ -1107,13 +1159,24 @@
   }
 
   function localMockApi(body) {
-    const lsCfg = JSON.parse(localStorage.getItem("demo_cfg_v7") || "null") || LOCAL_FALLBACK_CFG;
-    const lsAssets = JSON.parse(localStorage.getItem("demo_assets_v7") || "null") || { certTemplateData: "", infographicData: "", logoData: "" };
-    const lsQs = JSON.parse(localStorage.getItem("demo_qs_v7") || "null") || LOCAL_FALLBACK_QS;
-    const lsSubs = JSON.parse(localStorage.getItem("demo_subs_v7") || "[]");
-    const lsEvals = JSON.parse(localStorage.getItem("demo_evals_v7") || "[]");
+    const lsCfg = JSON.parse(localStorage.getItem("demo_cfg_v8") || "null") || LOCAL_FALLBACK_CFG;
+    const lsAssets = JSON.parse(localStorage.getItem("demo_assets_v8") || "null") || { certTemplateData: "", infographicData: "", logoData: "" };
+    const lsQs = JSON.parse(localStorage.getItem("demo_qs_v8") || "null") || LOCAL_FALLBACK_QS;
+    const lsSubs = JSON.parse(localStorage.getItem("demo_subs_v8") || "[]");
+    const lsEvals = JSON.parse(localStorage.getItem("demo_evals_v8") || "[]");
 
     if (body.action === "getPublic") return { ok: true, config: lsCfg, assets: lsAssets, questions: lsQs };
+
+    if (body.action === "searchCertificates") {
+      const q = String(body.query || "").trim().toLowerCase();
+      const recs = lsSubs.filter((s) => s.passed && (s.uniqueId.toLowerCase() === q || s.fullName.toLowerCase().includes(q)));
+      return { ok: true, records: recs };
+    }
+
+    if (body.action === "getCertificateById") {
+      const found = lsSubs.find((s) => s.certId === body.certId && s.passed);
+      return found ? { ok: true, record: found, config: lsCfg, assets: lsAssets } : { ok: false, error: "ไม่พบข้อมูลเกียรติบัตรนี้" };
+    }
 
     if (body.action === "checkEligibility") {
       const policy = lsCfg.duplicatePolicy || "block_if_passed";
@@ -1154,7 +1217,7 @@
         timestamp: ts, uniqueId: body.uniqueId, fullName: body.fullName,
         score, total, percent, passed, certId, extraFields: body.extraFields || {}
       });
-      localStorage.setItem("demo_subs_v7", JSON.stringify(lsSubs));
+      localStorage.setItem("demo_subs_v8", JSON.stringify(lsSubs));
       return {
         ok: true, score, total, percent, passed, certId, timestamp: ts,
         correctMap: String(lsCfg.showAnswerReview) === "true" ? map : null
@@ -1168,7 +1231,7 @@
         timestamp: ts, uniqueId: body.uniqueId, fullName: body.fullName,
         certId: body.certId, evalData: body.evalData || {}, evalSummary: summary
       });
-      localStorage.setItem("demo_evals_v7", JSON.stringify(lsEvals));
+      localStorage.setItem("demo_evals_v8", JSON.stringify(lsEvals));
       return { ok: true, timestamp: ts };
     }
 
@@ -1176,47 +1239,61 @@
     if (body.action === "adminLogin") {
       return { ok: true, config: lsCfg, assets: lsAssets, questions: lsQs, submissions: lsSubs, evaluations: lsEvals, projectSheets: [""] };
     }
+    if (body.action === "adminGenerateWithAI") {
+      return { ok: false, error: "ระบบ AI ต้องเชื่อมต่อกับ Google Apps Script ออนไลน์ก่อนจึงจะเรียก Gemini AI ได้" };
+    }
     if (body.action === "adminCreateProjectSheet" || body.action === "adminSwitchProjectSheet") {
       return { ok: true, activeProjectSheet: body.projectName || "", submissions: lsSubs, evaluations: lsEvals, projectSheets: ["", body.projectName || ""].filter(Boolean) };
     }
     if (body.action === "adminSaveQuestions") {
-      localStorage.setItem("demo_qs_v7", JSON.stringify(body.questions));
+      localStorage.setItem("demo_qs_v8", JSON.stringify(body.questions));
       return { ok: true, questions: body.questions };
     }
     if (body.action === "adminSaveConfig") {
       const merged = Object.assign({}, lsCfg, body.config);
       const nextAssets = Object.assign({}, lsAssets, body.assetUpdates || {});
-      localStorage.setItem("demo_cfg_v7", JSON.stringify(merged));
-      localStorage.setItem("demo_assets_v7", JSON.stringify(nextAssets));
+      localStorage.setItem("demo_cfg_v8", JSON.stringify(merged));
+      localStorage.setItem("demo_assets_v8", JSON.stringify(nextAssets));
       return { ok: true, config: merged, assets: nextAssets, projectSheets: [""] };
     }
-    if (body.action === "adminClearSubmissions") { localStorage.setItem("demo_subs_v7", "[]"); return { ok: true }; }
-    if (body.action === "adminClearEvaluations") { localStorage.setItem("demo_evals_v7", "[]"); return { ok: true }; }
+    if (body.action === "adminClearSubmissions") { localStorage.setItem("demo_subs_v8", "[]"); return { ok: true }; }
+    if (body.action === "adminClearEvaluations") { localStorage.setItem("demo_evals_v8", "[]"); return { ok: true }; }
     return { ok: false, error: "Unknown" };
   }
 
-  /* ================= INIT & LANDING ================= */
+  /* ================= INIT & DIRECT CERT URL HANDLER ================= */
   async function initApp() {
     const pill = document.getElementById("dbStatusBadge");
     if (useOnlineDB) { pill.textContent = "🟢 Google Sheets Online"; pill.classList.remove("local"); }
     else { pill.textContent = "🟡 โหมดทดสอบ Local"; pill.classList.add("local"); }
 
+    const params = new URLSearchParams(window.location.search);
+    const certParam = params.get("cert");
+    const sheetParam = params.get("sheet") || "";
+
+    if (certParam) {
+      setLoading(true, "กำลังดึงข้อมูลเกียรติบัตรจาก Google Sheets...");
+      try {
+        const res = await callBackend({ action: "getCertificateById", certId: certParam, sheetPrefix: sheetParam });
+        if (res && res.ok && res.record) {
+          applyLoadedPublicConfig(res.config, res.assets, []);
+          await openCertRecordDirectly(res.record);
+          return;
+        } else {
+          alert((res && res.error) || "ไม่พบเกียรติบัตรนี้");
+        }
+      } catch (err) {
+        alert("โหลดเกียรติบัตรไม่สำเร็จ: " + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
     setLoading(true, "กำลังโหลดข้อมูลกิจกรรม...");
     try {
       const res = await callBackend({ action: "getPublic" });
       if (res && res.ok) {
-        config = Object.assign({}, LOCAL_FALLBACK_CFG, res.config);
-        assets = Object.assign({ certTemplateData: "", infographicData: "", logoData: "" }, res.assets);
-        questions = res.questions || [];
-        try { formFields = JSON.parse(config.formFieldsJson || "[]"); } catch (e) { formFields = LOCAL_FALLBACK_FIELDS; }
-        try {
-          const pe = JSON.parse(config.evalFieldsJson || "[]");
-          evalFields = pe.length ? pe : LOCAL_FALLBACK_EVAL;
-        } catch (e) { evalFields = LOCAL_FALLBACK_EVAL; }
-        try {
-          const pl = JSON.parse(config.certLayersJson || "[]");
-          certLayers = pl.length ? pl : LOCAL_FALLBACK_LAYERS;
-        } catch (e) { certLayers = LOCAL_FALLBACK_LAYERS; }
+        applyLoadedPublicConfig(res.config, res.assets, res.questions || []);
         syncLandingAndForm();
       } else {
         alert((res && res.error) || "โหลดข้อมูลไม่สำเร็จ");
@@ -1228,6 +1305,31 @@
     } finally {
       setLoading(false);
     }
+  }
+
+  function applyLoadedPublicConfig(loadedCfg, loadedAssets, loadedQs) {
+    config = Object.assign({}, LOCAL_FALLBACK_CFG, loadedCfg || {});
+    assets = Object.assign({ certTemplateData: "", infographicData: "", logoData: "" }, loadedAssets || {});
+    if (Array.isArray(loadedQs) && loadedQs.length >= 0) questions = loadedQs;
+    try { formFields = JSON.parse(config.formFieldsJson || "[]"); } catch (e) { formFields = LOCAL_FALLBACK_FIELDS; }
+    try {
+      const pe = JSON.parse(config.evalFieldsJson || "[]");
+      evalFields = pe.length ? pe : LOCAL_FALLBACK_EVAL;
+    } catch (e) { evalFields = LOCAL_FALLBACK_EVAL; }
+    try {
+      const pl = JSON.parse(config.certLayersJson || "[]");
+      certLayers = pl.length ? pl : LOCAL_FALLBACK_LAYERS;
+    } catch (e) { certLayers = LOCAL_FALLBACK_LAYERS; }
+  }
+
+  async function openCertRecordDirectly(rec) {
+    currentStudent = { uniqueId: rec.uniqueId, fullName: rec.fullName, extraFields: rec.extraFields || {} };
+    latestExamRes = {
+      score: rec.score, total: rec.total, percent: rec.percent,
+      passed: true, certId: rec.certId, timestamp: rec.timestamp, correctMap: null
+    };
+    sessionQuestions = [];
+    await showFinalResultScreen();
   }
 
   function escapeHTML(str) {
@@ -1300,6 +1402,51 @@
 
     updateStepper(1);
     renderDynamicForm();
+  }
+
+  /* ================= CERTIFICATE LOOKUP FROM SHEETS ================= */
+  async function searchCertFromSheets() {
+    const q = document.getElementById("lookupCertInput").value.trim();
+    const outBox = document.getElementById("lookupCertResults");
+    if (!q) return alert("กรุณากรอกรหัสนักศึกษา หรือ ชื่อ-นามสกุล");
+
+    setLoading(true, "กำลังค้นหาเกียรติบัตรจาก Google Sheets...");
+    try {
+      const res = await callBackend({ action: "searchCertificates", query: q });
+      if (!res || !res.ok) return alert((res && res.error) || "ค้นหาไม่สำเร็จ");
+      searchedRecordsCache = res.records || [];
+      if (searchedRecordsCache.length === 0) {
+        outBox.innerHTML = `<div class="hint" style="color:var(--danger);">ไม่พบเกียรติบัตรที่ตรงกับ "${escapeHTML(q)}"</div>`;
+        return;
+      }
+      outBox.innerHTML = searchedRecordsCache.map((r, i) => `
+        <div class="admin-q-item" style="margin-bottom:8px; background:#fff;">
+          <div><strong>${escapeHTML(r.fullName)}</strong> (รหัส ${escapeHTML(r.uniqueId)})</div>
+          <div class="hint" style="margin-top:2px;">
+            โครงการ: ${escapeHTML(r.projectLabel || "หลัก")} • คะแนน ${r.score}/${r.total} (${r.percent}%) • ${escapeHTML(r.timestamp)}
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="openSearchedCert(${i})">
+            ⬇️ เปิดและดาวน์โหลดเกียรติบัตร
+          </button>
+        </div>
+      `).join("");
+    } catch (err) {
+      alert("ค้นหาไม่สำเร็จ: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function openSearchedCert(idx) {
+    const rec = searchedRecordsCache[idx];
+    if (!rec) return;
+    await openCertRecordDirectly(rec);
+  }
+
+  async function adminOpenCert(idx) {
+    const rec = submissions[idx];
+    if (!rec || !rec.passed) return;
+    await openCertRecordDirectly(rec);
   }
 
   /* ================= DYNAMIC REGISTRATION FORM ================= */
@@ -1585,6 +1732,7 @@
         uniqueId: currentStudent.uniqueId,
         fullName: currentStudent.fullName,
         extraFields: currentStudent.extraFields,
+        clientUrl: getClientBaseUrl(),
         answers: sessionQuestions.map((sq, idx) => ({ id: sq.id, selectedOrigIdx: userAnswers[idx] }))
       });
       if (!res.ok) throw new Error(res.error || "บันทึกคะแนนไม่สำเร็จ");
@@ -1824,7 +1972,7 @@
     revSection.classList.remove("hidden");
   }
 
-  /* ================= MULTI-LAYER CERTIFICATE RENDERER (TRUE CENTER FIX) ================= */
+  /* ================= MULTI-LAYER CERTIFICATE RENDERER ================= */
   function loadImgSafe(src) {
     return new Promise((resolve) => {
       if (!src) return resolve(null);
@@ -1886,8 +2034,7 @@
     let currY = y - totalH / 2;
     ctx.textAlign = alignMode || "center";
     lines.forEach((ln) => {
-      const cleanLine = ln.trim();
-      ctx.fillText(cleanLine, x, currY);
+      ctx.fillText(ln.trim(), x, currY);
       currY += lineHeight;
     });
   }
@@ -1958,7 +2105,6 @@
       ctx.fillStyle = "#475569"; ctx.font = `400 24px ${DEFAULT_FONT}`; ctx.fillText(cfg.signerTitle, sigX, H - 92);
     }
 
-    // เส้นเล็งกึ่งกลาง (เฉพาะตอนพรีวิวในโหมดแอดมิน)
     if (showCenterGuide) {
       ctx.save();
       ctx.strokeStyle = "rgba(220, 38, 38, 0.45)";
@@ -2003,12 +2149,15 @@
   }
 
   function resetToHome() {
-    renderDynamicForm();
+    if (window.location.search) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    syncLandingAndForm();
     document.getElementById("duplicateNoticeBox").classList.add("hidden");
     showView("viewRegister");
   }
 
-  /* ================= ADMIN PANEL & PROJECT SHEETS ================= */
+  /* ================= ADMIN PANEL & AI GENERATOR ================= */
   async function openAdminGate() {
     const pin = prompt("กรอกรหัสผ่านแอดมิน (ค่าเริ่มต้น: 1234)");
     if (pin === null) return;
@@ -2066,7 +2215,65 @@
     const mm = ("0" + (now.getMonth() + 1)).slice(-2);
     const yyyy = now.getFullYear() + 543;
     const cur = document.getElementById("newProjectSheetInput").value.trim().replace(/^\d{2}-\d{2}-\d{4}_?/, "");
-    document.getElementById("newProjectSheetInput").value = `${dd}-${mm}-${yyyy}_${cur || "โครงการใหม่"}`;
+    document.getElementById("newProjectSheetInput").value = `${dd}-${mm}-${yyyy}_${cur || "วันสำคัญ"}`;
+  }
+
+  async function generateProjectWithAI() {
+    const projectName = document.getElementById("newProjectSheetInput").value.trim();
+    const extraNote = document.getElementById("aiExtraNote").value.trim();
+    const inlineKey = document.getElementById("inlineGeminiKey").value.trim();
+    const settingsKey = document.getElementById("cfgGeminiKey").value.trim();
+    const apiKey = inlineKey || settingsKey;
+    const model = document.getElementById("cfgGeminiModel").value.trim() || config.geminiModel || "gemini-4-hydrogen";
+    const qCount = Number(document.getElementById("cfgQuizLimit").value) || 20;
+
+    if (!projectName) {
+      alert("กรุณาพิมพ์ชื่อโครงการหรือวันสำคัญก่อน (เช่น วันเด็กแห่งชาติ หรือ วันคริสต์มาส)");
+      document.getElementById("newProjectSheetInput").focus();
+      return;
+    }
+
+    if (!confirm(`ต้องการสร้างชีตโครงการ "${projectName}" และให้ AI สร้างเนื้อหา + ข้อสอบ ${qCount} ข้ออัตโนมัติ (แทนที่ข้อสอบเดิม) ใช่หรือไม่?`)) {
+      return;
+    }
+
+    setLoading(true, `🤖 กำลังให้ AI ออกแบบเนื้อหาและข้อสอบ ${qCount} ข้อ เรื่อง "${projectName}" (รอสักครู่ ~5-10 วินาที)...`);
+    try {
+      const res = await callBackend({
+        action: "adminGenerateWithAI",
+        pin: adminPinSession,
+        projectName,
+        extraNote,
+        apiKey,
+        model,
+        qCount,
+        createSheet: true,
+        clientUrl: getClientBaseUrl()
+      });
+
+      if (!res || !res.ok) {
+        if (res && res.needApiKey) {
+          document.getElementById("inlineAiKeyBox").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        alert((res && res.error) || "สร้างด้วย AI ไม่สำเร็จ");
+        return;
+      }
+
+      config = Object.assign({}, config, res.config);
+      questions = res.questions || [];
+      submissions = res.submissions || [];
+      evaluations = res.evaluations || [];
+      projectSheets = res.projectSheets || [""];
+      document.getElementById("inlineGeminiKey").value = "";
+      document.getElementById("cfgGeminiKey").value = "";
+
+      populateAdminInputs();
+      alert(`✅ สำเร็จ! สร้างชีต "${config.activeProjectSheet}_ผลสอบ" พร้อมเนื้อหาและข้อสอบ ${questions.length} ข้อ (โดย ${res.modelUsed}) เรียบร้อยแล้ว\n\nคุณสามารถตรวจสอบหรือแก้ไขเนื้อหาและข้อสอบด้านล่างได้ทันที`);
+    } catch (err) {
+      alert("เกิดข้อผิดพลาดในการเรียก AI: " + err.message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   function renderProjectSelectors() {
@@ -2130,6 +2337,15 @@
     document.getElementById("adminLayerCount").textContent = certLayers.length;
     document.getElementById("adminEvalCount").textContent = evalFields.length;
 
+    const hasKey = Boolean(config.geminiApiKey || config.hasGeminiKey);
+    document.getElementById("aiKeyStatusHint").textContent = hasKey
+      ? "✅ ตั้งค่า Gemini API Key เรียบร้อยแล้ว (หากต้องการเปลี่ยนคีย์ใหม่ให้วางทับได้เลย)"
+      : "ยังไม่ได้ตั้งค่าคีย์ AI — วางคีย์ 1 ครั้งเพื่อเปิดใช้งานสร้างอัตโนมัติ";
+    document.getElementById("cfgGeminiKeyHint").textContent = hasKey
+      ? "✅ มีคีย์บันทึกอยู่ใน Google Sheets แล้ว (เว้นว่างไว้หากใช้คีย์เดิม)"
+      : "ขอรับ API Key ฟรีได้ที่ Google AI Studio";
+    document.getElementById("cfgGeminiModel").value = config.geminiModel || "gemini-4-hydrogen";
+
     renderProjectSelectors();
 
     document.getElementById("cfgTitle").value = config.title;
@@ -2185,13 +2401,14 @@
     document.getElementById("resEvalLen").textContent = evaluations.length;
     document.getElementById("adminResultsList").innerHTML = submissions.length === 0
       ? `<p style="color:var(--muted);">ยังไม่มีข้อมูลผลสอบในชีตนี้</p>`
-      : submissions.map((s) => `
+      : submissions.map((s, idx) => `
         <div class="submission-item">
           <div><strong>${escapeHTML(s.fullName)}</strong> (รหัสนักศึกษา: ${escapeHTML(s.uniqueId)})</div>
           <div style="color:var(--muted); font-size:0.82rem;">
             ${s.score}/${s.total} (${s.percent}%) • ${s.passed ? "✅ ผ่าน" : "❌ ไม่ผ่าน"} • ${escapeHTML(s.certId)} • ${escapeHTML(s.timestamp)}
           </div>
           ${s.extraSummary ? `<div style="color:#475569;font-size:0.8rem;margin-top:2px;">${escapeHTML(s.extraSummary)}</div>` : ""}
+          ${s.passed ? `<button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="adminOpenCert(${idx})">🏅 ดู / โหลดเกียรติบัตร</button>` : ""}
         </div>
       `).join("");
 
@@ -2704,8 +2921,10 @@
   }
 
   function collectAdminConfigFromUI() {
-    return {
+    const newGeminiKey = document.getElementById("cfgGeminiKey").value.trim() || document.getElementById("inlineGeminiKey").value.trim();
+    const obj = {
       activeProjectSheet: config.activeProjectSheet || "",
+      geminiModel: document.getElementById("cfgGeminiModel").value.trim() || "gemini-4-hydrogen",
       title: document.getElementById("cfgTitle").value.trim() || config.title,
       org: document.getElementById("cfgOrg").value.trim() || config.org,
       desc: document.getElementById("cfgDesc").value,
@@ -2735,6 +2954,8 @@
       passPercent: String(Math.min(100, Math.max(0, Number(document.getElementById("cfgPassPercent").value) || 0))),
       adminPin: document.getElementById("cfgAdminPin").value.trim() || "1234"
     };
+    if (newGeminiKey) obj.geminiApiKey = newGeminiKey;
+    return obj;
   }
 
   async function refreshLiveCertPreview() {
@@ -2768,6 +2989,7 @@
         action: "adminSaveConfig",
         pin: adminPinSession,
         config: newCfg,
+        clientUrl: getClientBaseUrl(),
         assetUpdates: dirtyAssets
       });
       if (!res || !res.ok) throw new Error((res && res.error) || "บันทึกไม่สำเร็จ");
@@ -2776,8 +2998,10 @@
       if (res.projectSheets) projectSheets = res.projectSheets;
       dirtyAssets = {};
       adminPinSession = config.adminPin;
+      document.getElementById("cfgGeminiKey").value = "";
+      document.getElementById("inlineGeminiKey").value = "";
       syncLandingAndForm();
-      renderProjectSelectors();
+      populateAdminInputs();
       alert("บันทึกเรียบร้อยแล้ว! ข้อมูลและการออกแบบจะแสดงเหมือนกันทุกเครื่อง");
     } catch (err) {
       alert("บันทึกไม่สำเร็จ: " + err.message);
@@ -2848,10 +3072,10 @@
     submissions.forEach((s) => {
       if (s.extraFields) Object.keys(s.extraFields).forEach((k) => { if (!extraKeys.includes(k)) extraKeys.push(k); });
     });
-    const header = ["วันเวลา", "รหัสนักศึกษา", "ชื่อ-นามสกุล", "คะแนน", "เต็ม", "เปอร์เซ็นต์", "ผลสอบ", "รหัสเกียรติบัตร", ...extraKeys];
+    const header = ["วันเวลา", "รหัสนักศึกษา", "ชื่อ-นามสกุล", "คะแนน", "เต็ม", "เปอร์เซ็นต์", "ผลสอบ", "รหัสเกียรติบัตร", "ลิงก์เกียรติบัตร", ...extraKeys];
     const rows = submissions.map((s) => [
       `"${s.timestamp}"`, `="${s.uniqueId}"`, `"${s.fullName.replace(/"/g, '""')}"`,
-      s.score, s.total, `${s.percent}%`, s.passed ? "ผ่าน" : "ไม่ผ่าน", s.certId,
+      s.score, s.total, `${s.percent}%`, s.passed ? "ผ่าน" : "ไม่ผ่าน", s.certId, `"${s.certUrl || ""}"`,
       ...extraKeys.map((k) => `"${String((s.extraFields && s.extraFields[k]) || "").replace(/"/g, '""')}"`)
     ]);
     const csv = "\uFEFF" + [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
