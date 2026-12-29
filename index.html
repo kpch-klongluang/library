@@ -1,0 +1,2919 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ระบบแบบทดสอบออนไลน์พร้อมแบบประเมินและเกียรติบัตรทันที</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4338ca;
+      --primary-light: #eef2ff;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--text);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .db-pill {
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .db-pill.local { background: #fef3c7; color: #92400e; }
+
+    .btn-admin-toggle {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-admin-toggle:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1); }
+
+    /* Stepper Indicator */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .step-item {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 10px;
+      color: var(--muted);
+      transition: 0.2s;
+    }
+    .step-item.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(67, 56, 202, 0.28);
+    }
+    .step-item.done {
+      background: var(--success-bg);
+      color: #065f46;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.08);
+      margin-bottom: 16px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      animation: fadeSlide 0.28s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card { border-top: 8px solid var(--primary); }
+    .hero-logo { max-height: 62px; max-width: 170px; object-fit: contain; margin-bottom: 12px; display: block; }
+    .hero-card h1 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.35; color: #0f172a; letter-spacing: -0.01em; }
+    .hero-desc { font-size: 0.94rem; color: #334155; white-space: pre-line; word-break: break-word; }
+
+    .infographic-wrap { margin-top: 16px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    .infographic-wrap img { display: block; width: 100%; height: auto; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .badge {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .section-banner {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 13px 20px;
+      border-radius: 16px 16px 0 0;
+      font-weight: 600;
+      font-size: 1.02rem;
+      margin: -22px -20px 20px -20px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; font-size: 0.94rem; margin-bottom: 6px; color: #1e293b; }
+    .required { color: var(--danger); }
+
+    input[type="text"], input[type="email"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--text);
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 44px;
+      padding: 3px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.12);
+    }
+
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 5px; }
+    .error-msg { font-size: 0.82rem; color: var(--danger); margin-top: 5px; font-weight: 500; display: none; }
+    .error-msg.show { display: block; }
+
+    .radio-group { display: flex; flex-direction: column; gap: 9px; }
+    .radio-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: 0.15s;
+    }
+    .radio-row:hover { border-color: #a5b4fc; background: #f8fafc; }
+    .radio-row.checked { border-color: var(--primary); background: var(--primary-light); font-weight: 500; }
+    .radio-row input[type="radio"], .radio-row input[type="checkbox"] {
+      width: 19px; height: 19px; accent-color: var(--primary); flex-shrink: 0; margin: 0;
+    }
+    .other-input { margin-top: 6px; padding: 9px 12px !important; font-size: 0.94rem !important; background: #ffffff !important; }
+
+    .notice-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .pass-banner {
+      background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 100%);
+      border: 1.5px solid var(--success);
+      color: #065f46;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s, box-shadow 0.15s;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #ffffff; box-shadow: 0 4px 14px rgba(67, 56, 202, 0.25); }
+    .btn-success { background: var(--success); color: #ffffff; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25); }
+    .btn-outline { background: #ffffff; color: var(--text); border: 1.5px solid #cbd5e1; }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-sm { width: auto; padding: 7px 12px; font-size: 0.82rem; border-radius: 9px; box-shadow: none; }
+    .btn-chip {
+      width: auto;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-chip:hover { background: #cbd5e1; }
+
+    .sticky-progress {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    .progress-header { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; margin-bottom: 8px; gap: 8px; }
+    .progress-track { width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4338ca, #10b981); transition: width 0.25s ease; }
+
+    .question-card { scroll-margin-top: 90px; }
+    .question-card.unanswered-highlight { border: 2px solid var(--danger); background: #fff8f8; }
+    .q-title { font-weight: 600; font-size: 1rem; margin-bottom: 14px; display: flex; gap: 8px; align-items: flex-start; }
+    .q-num { background: var(--primary-light); color: var(--primary); padding: 2px 10px; border-radius: 8px; font-size: 0.84rem; flex-shrink: 0; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: 0.15s;
+    }
+    .option-item:hover { border-color: #a5b4fc; background: #f8fafc; }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 500; }
+    .option-item input[type="radio"] { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
+
+    .review-opt {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .review-opt.is-correct { background: var(--success-bg); border-color: var(--success); color: #064e3b; font-weight: 600; }
+    .review-opt.is-wrong-pick { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+    .review-tag { font-size: 0.78rem; white-space: nowrap; font-weight: 700; }
+
+    .score-box { text-align: center; padding: 14px 10px; }
+    .score-circle {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      border: 6px solid var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .score-circle.fail { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .score-big { font-size: 1.8rem; line-height: 1.1; }
+
+    .cert-preview-wrap { margin: 12px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+    .cert-preview-wrap img { display: block; width: 100%; height: auto; }
+    .action-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+
+    .admin-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1;
+      min-width: 98px;
+      padding: 9px 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .toggle-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .admin-q-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #f8fafc; }
+    .admin-q-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .submission-item { border-bottom: 1px solid #e2e8f0; padding: 10px 0; font-size: 0.88rem; }
+
+    .designer-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      background: #f8fafc;
+      margin-bottom: 14px;
+    }
+
+    .layer-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .layer-card.is-open { border-color: var(--primary); }
+    .layer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: #f8fafc;
+      cursor: pointer;
+      gap: 8px;
+    }
+    .layer-body { padding: 14px; border-top: 1px solid #e2e8f0; }
+
+    .slider-label { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 600; margin: 10px 0 2px; gap: 6px; }
+
+    .code-box {
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem !important;
+      line-height: 1.45;
+      background: #0f172a !important;
+      color: #e2e8f0 !important;
+      border-color: #334155 !important;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 20px;
+      text-align: center;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certImagePreview { visibility: visible; position: fixed; left: 0; top: 0; width: 100%; height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="spinner"></div>
+  <div id="loadingText">กำลังเชื่อมต่อฐานข้อมูล...</div>
+</div>
+
+<div class="app-wrapper">
+  <div class="topbar">
+    <div class="brand">
+      <span>🎓</span>
+      <span id="topOrgName">ระบบทดสอบออนไลน์</span>
+      <span id="dbStatusBadge" class="db-pill local">กำลังโหลด...</span>
+    </div>
+    <button type="button" class="btn-admin-toggle" onclick="openAdminGate()">⚙️ จัดการระบบ (แอดมิน)</button>
+  </div>
+
+  <!-- Stepper Bar -->
+  <div class="stepper" id="stepperBar">
+    <div class="step-item active" id="st1">1. ลงทะเบียน</div>
+    <div class="step-item" id="st2">2. ทำข้อสอบ</div>
+    <div class="step-item" id="st3">3. แบบประเมิน</div>
+    <div class="step-item" id="st4">4. เกียรติบัตร</div>
+  </div>
+
+  <!-- VIEW 1: REGISTER -->
+  <div id="viewRegister">
+    <div class="card hero-card" id="heroCardBox">
+      <img id="heroLogoImg" class="hero-logo hidden" alt="Logo" />
+      <h1 id="heroTitle">กำลังโหลดข้อมูล...</h1>
+      <div id="heroDesc" class="hero-desc"></div>
+
+      <div id="ebookBtnWrap" class="hidden" style="margin-top:14px;">
+        <a id="ebookBtnLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:auto; padding:9px 16px;">
+          📖 เปิดอ่านเอกสาร / E-book
+        </a>
+      </div>
+
+      <div id="infographicWrap" class="infographic-wrap hidden">
+        <img id="infographicImg" alt="Infographic ความรู้" />
+      </div>
+
+      <div class="badge-row">
+        <span class="badge" id="badgeCount">📝 20 ข้อ</span>
+        <span class="badge" id="badgePass">🎯 -</span>
+        <span class="badge" id="badgeShuffle">🔀 สุ่มข้อสอบ</span>
+        <span class="badge" id="badgeDupPolicy">🔒 สอบผ่านแล้วงดทำซ้ำ</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-banner" id="formSectionBanner">ส่วนที่ 1 ข้อมูลนักศึกษา</div>
+      <form id="registerForm" novalidate>
+        <div id="dynamicFormContainer"></div>
+        <div id="duplicateNoticeBox" class="notice-box hidden"></div>
+        <button type="submit" class="btn btn-primary" id="btnStartQuiz">เริ่มทำแบบทดสอบ →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW 2: QUIZ -->
+  <div id="viewQuiz" class="hidden">
+    <div class="sticky-progress">
+      <div class="progress-header">
+        <span id="studentInfoBadge">ผู้สอบ: -</span>
+        <span id="progressText">ตอบแล้ว 0 / 20 ข้อ</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="card">
+      <div class="error-msg" id="errQuizSubmit" style="margin-bottom:12px; font-size:0.94rem;"></div>
+      <button type="button" id="btnSubmitQuiz" class="btn btn-success" onclick="submitQuiz()">ส่งคำตอบ →</button>
+    </div>
+  </div>
+
+  <!-- VIEW 3: EVALUATION BEFORE CERTIFICATE -->
+  <div id="viewEval" class="hidden">
+    <div class="card">
+      <div class="pass-banner" id="evalPassBanner">
+        <div style="font-size:1.1rem; font-weight:700;">🎉 ยินดีด้วย! คุณสอบผ่านเกณฑ์แล้ว</div>
+        <div id="evalScoreSub" style="font-size:0.92rem; margin-top:4px;"></div>
+      </div>
+
+      <div class="section-banner" id="evalSectionBanner" style="margin-top:0;">แบบประเมินความพึงพอใจ</div>
+      <h2 id="evalTitleText" style="margin:0 0 6px; font-size:1.15rem;">แบบประเมินความพึงพอใจต่อกิจกรรม</h2>
+      <p id="evalDescText" style="margin:0 0 18px; color:var(--muted); font-size:0.9rem;">กรุณาตอบแบบประเมินด้านล่างให้ครบถ้วน เพื่อรับประกาศนียบัตรทันที</p>
+
+      <form id="evalForm" novalidate>
+        <div id="dynamicEvalContainer"></div>
+        <button type="submit" id="btnSubmitEval" class="btn btn-success">ส่งแบบประเมินและรับประกาศนียบัตรทันที ✓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW 4: RESULT & CERTIFICATE -->
+  <div id="viewResult" class="hidden">
+    <div class="card">
+      <div class="score-box">
+        <div class="score-circle" id="scoreCircle">
+          <span class="score-big" id="scoreText">0/20</span>
+          <span style="font-size:0.84rem;" id="percentText">0%</span>
+        </div>
+        <h2 id="resultHeading" style="margin:0 0 6px;">-</h2>
+        <p id="resultSub" style="margin:0; color:var(--muted); font-size:0.92rem;"></p>
+      </div>
+
+      <div id="certificateSection">
+        <div class="cert-preview-wrap">
+          <img id="certImagePreview" alt="ประกาศนียบัตรของคุณ" />
+        </div>
+        <div class="hint" style="text-align:center;">💡 มือถือ/iPad กดปุ่มดาวน์โหลด หรือแตะค้างที่รูปเพื่อบันทึกลงเครื่อง</div>
+        <div class="action-stack">
+          <button type="button" class="btn btn-primary" onclick="downloadCertificate()">⬇️ ดาวน์โหลดประกาศนียบัตร (PNG)</button>
+          <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+        </div>
+      </div>
+
+      <div class="action-stack" style="margin-top:14px;">
+        <button type="button" class="btn btn-outline" onclick="resetToHome()">กลับหน้าแรก</button>
+      </div>
+    </div>
+
+    <div id="answerReviewSection" class="hidden">
+      <div class="card" style="background:#f8fafc;">
+        <h3 style="margin:0 0 4px; font-size:1.08rem;">📋 เฉลยคำตอบรายข้อ</h3>
+        <div class="hint" style="margin-top:0;">ตรวจสอบคำตอบที่คุณเลือกเทียบกับเฉลยที่ถูกต้อง</div>
+      </div>
+      <div id="answerReviewList"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 5: ADMIN PANEL -->
+  <div id="viewAdmin" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:8px; flex-wrap:wrap;">
+        <h2 style="margin:0; font-size:1.15rem;">⚙️ ระบบหลังบ้านแอดมิน</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAdmin()">← กลับหน้าแบบทดสอบ</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="tab-btn active" onclick="switchAdminTab('landing', this)">1. หน้าแรก & โครงการ</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('cert', this)">2. ประกาศฯ (<span id="adminLayerCount">4</span>)</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('questions', this)">3. ข้อสอบ (<span id="adminQCount">20</span>)</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('eval', this)">4. แบบประเมิน (<span id="adminEvalCount">4</span>)</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('settings', this)">5. กติกา & สุ่มข้อ</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('results', this)">6. ผลสอบ (<span id="adminSubCount">0</span>)</button>
+      </div>
+
+      <!-- TAB 1: PROJECT SHEET + LANDING + FORM BUILDER -->
+      <div id="adminTabLanding">
+        <!-- Project Sheet Generator Box -->
+        <div class="designer-box" style="background:#ecfdf5; border-color:#6ee7b7;">
+          <h3 style="margin:0 0 6px; font-size:1rem; color:#065f46;">📂 จัดการชีตเก็บผลตามโครงการ / วันที่</h3>
+          <div class="hint" style="margin-bottom:10px; color:#065f46;">
+            เมื่อจัดโครงการใหม่ สามารถตั้งชื่อชีตหรือใส่วันที่ เพื่อสร้างแท็บ <code>[ชื่อโครงการ]_ผลสอบ</code> และ <code>[ชื่อโครงการ]_ประเมิน</code> แยกเก็บไว้ใน Google Sheets ไม่ปะปนกับโครงการอื่น
+          </div>
+          <div style="font-size:0.86rem; margin-bottom:8px;">
+            ชีตที่ใช้งานอยู่ปัจจุบัน: <strong id="activeProjectLabel" style="color:#047857;">Submissions / Evaluations (ค่าเริ่มต้น)</strong>
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label>ตั้งชื่อชีตโครงการใหม่ (หรือแก้ไขชื่อชีต)</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <input type="text" id="newProjectSheetInput" placeholder="เช่น 25-12-2569_วันคริสต์มาส" style="flex:1; min-width:180px; background:#fff;" />
+              <button type="button" class="btn btn-outline btn-sm" onclick="fillTodayPrefix()">📅 เติมวันที่วันนี้</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-success btn-sm" style="flex:1;" onclick="createAndUseProjectSheet()">✨ สร้างและสลับไปใช้ชีตนี้ทันที</button>
+          </div>
+          <div id="switchProjectWrap" style="margin-top:10px;" class="hidden">
+            <label style="font-size:0.84rem;">หรือสลับดูชีตโครงการที่มีอยู่แล้ว:</label>
+            <select id="existingProjectSelect" onchange="switchProjectSheet(this.value)" style="background:#fff;"></select>
+          </div>
+        </div>
+
+        <div class="designer-box">
+          <h3 style="margin:0 0 10px; font-size:1rem;">🎨 ปรับแต่งหน้าแรกและเนื้อหาความรู้</h3>
+          <div class="form-group"><label>ชื่อกิจกรรม / แบบทดสอบ</label><input type="text" id="cfgTitle" /></div>
+          <div class="form-group"><label>ชื่อหน่วยงาน</label><input type="text" id="cfgOrg" /></div>
+          <div class="form-group"><label>คำชี้แจง / รายละเอียดหน้าแรก (ใส่ลิงก์ได้)</label><textarea id="cfgDesc" rows="4"></textarea></div>
+
+          <div class="two-col form-group">
+            <div><label>สีพื้นหลังหน้าเว็บ</label><input type="color" id="cfgPageBgColor" /></div>
+            <div><label>สีแถบหัวข้อฟอร์ม</label><input type="color" id="cfgHeaderColor" /></div>
+          </div>
+
+          <div class="two-col form-group">
+            <div><label>ข้อความปุ่มลิงก์ E-book</label><input type="text" id="cfgEbookLabel" placeholder="เช่น E-book : วันคริสต์มาส" /></div>
+            <div><label>URL ลิงก์ E-book</label><input type="text" id="cfgEbookUrl" placeholder="https://..." /></div>
+          </div>
+
+          <div class="form-group">
+            <label>รูปภาพ Infographic หน้าแรก (ทุกคนเห็นเหมือนกัน)</label>
+            <input type="file" id="infographicFileInput" accept="image/*" onchange="handleAssetUpload(event, 'infographicData', 950, 0.82, false)" style="margin-bottom:8px;" />
+            <input type="text" id="cfgInfographicUrl" placeholder="หรือวาง URL รูปภาพ Infographic (https://...)" />
+            <div id="adminInfoPreviewWrap" class="hidden" style="margin-top:8px;">
+              <img id="adminInfoPreview" style="max-height:120px; border-radius:8px; border:1px solid var(--border);" />
+              <br><button type="button" class="btn btn-danger btn-sm" style="margin-top:6px;" onclick="clearAsset('infographicData')">ลบรูป Infographic</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>โลโก้หน่วยงาน</label>
+            <input type="file" id="logoFileInput" accept="image/*" onchange="handleAssetUpload(event, 'logoData', 240, 0.9, true)" style="margin-bottom:8px;" />
+            <input type="text" id="cfgLogoUrl" placeholder="หรือวาง URL โลโก้" />
+            <div id="adminLogoPreviewWrap" class="hidden" style="margin-top:8px;">
+              <img id="adminLogoPreview" style="max-height:60px; border-radius:8px; border:1px solid var(--border);" />
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearAsset('logoData')">ลบโลโก้</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-success" onclick="saveAllSettings()">💾 บันทึกหน้าแรก & ฟอร์มลงทะเบียน</button>
+        </div>
+
+        <div class="designer-box" style="background:#eff6ff;">
+          <h3 style="margin:0 0 10px; font-size:1rem;" id="fieldFormTitle">+ เพิ่มช่องกรอก / ปุ่มตัวเลือกใหม่</h3>
+          <input type="hidden" id="editFieldIndex" value="-1" />
+          <div class="form-group"><label>ชื่อหัวข้อ</label><input type="text" id="fldLabel" placeholder="เช่น ศูนย์การเรียนรู้" /></div>
+          <div class="form-group"><label>คำอธิบายย่อย (ไม่บังคับ)</label><input type="text" id="fldHint" /></div>
+          <div class="two-col form-group">
+            <div>
+              <label>รูปแบบการกรอก</label>
+              <select id="fldType" onchange="onFieldTypeChange()">
+                <option value="radio">ปุ่มตัวเลือกกลม (Radio)</option>
+                <option value="dropdown">รายการเลื่อนลง (Dropdown)</option>
+                <option value="text">ข้อความสั้นทั่วไป</option>
+                <option value="name_letters">ชื่อ-นามสกุล (ตัวอักษรเท่านั้น)</option>
+                <option value="student_id">รหัสนักศึกษา (ตัวเลข 10 หลัก)</option>
+                <option value="email">อีเมล (Email)</option>
+              </select>
+            </div>
+            <div>
+              <label>หน้าที่พิเศษของช่องนี้</label>
+              <select id="fldRole">
+                <option value="none">ข้อมูลเก็บสถิติทั่วไป</option>
+                <option value="cert_name">ใช้พิมพ์เป็น "ชื่อ" บนเกียรติบัตร</option>
+                <option value="prefix">ใช้เป็น "คำนำหน้านาม" หน้าชื่อ</option>
+                <option value="unique_id">ใช้ตรวจ "ป้องกันสอบซ้ำ"</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="fldOptionsWrap">
+            <div class="form-group">
+              <label>รายการปุ่มตัวเลือก (พิมพ์บรรทัดละ 1 ตัวเลือก)</label>
+              <textarea id="fldOptions" rows="4" placeholder="ตัวเลือกที่ 1&#10;ตัวเลือกที่ 2"></textarea>
+            </div>
+            <div class="toggle-row" style="background:#ffffff;">
+              <span>เพิ่มตัวเลือก "อื่นๆ: [ช่องให้พิมพ์]"</span>
+              <input type="checkbox" id="fldAllowOther" />
+            </div>
+          </div>
+
+          <div class="toggle-row" style="background:#ffffff;">
+            <span>บังคับกรอก (Required *)</span>
+            <input type="checkbox" id="fldRequired" checked />
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary" onclick="saveFormFieldItem()">เพิ่ม/อัปเดตช่องนี้</button>
+            <button type="button" class="btn btn-outline hidden" id="btnCancelFieldEdit" onclick="cancelFieldEdit()">ยกเลิก</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong>รายการช่องกรอกหน้าแรกทั้งหมด</strong>
+          <button type="button" class="btn btn-success btn-sm" onclick="saveAllSettings()">💾 บันทึกขึ้นฐานข้อมูล</button>
+        </div>
+        <div id="adminFieldsList"></div>
+      </div>
+
+      <!-- TAB 2: CERTIFICATE LIVE DESIGNER -->
+      <div id="adminTabCert" class="hidden">
+        <div class="designer-box">
+          <h3 style="margin:0 0 8px; font-size:1rem;">🖼️ 1. แนบไฟล์ตัวอย่าง/แม่แบบประกาศนียบัตร</h3>
+          <input type="file" id="certTplFileInput" accept="image/*" onchange="handleAssetUpload(event, 'certTemplateData', 1400, 0.80, false)" style="margin-bottom:8px;" />
+          <input type="text" id="cfgCertTemplateUrl" placeholder="หรือวาง URL รูปเทมเพลต (https://...)" oninput="refreshLiveCertPreview()" />
+          <div class="hint">แนบภาพที่ออกแบบไว้ (เช่นจาก Canva) ระบบจะเก็บลง Google Sheets ให้เห็นเหมือนกันทุกเครื่อง</div>
+          <div id="adminCertTplActions" class="hidden" style="margin-top:8px;">
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearAsset('certTemplateData')">ลบแม่แบบที่แนบ (ใช้กรอบอัตโนมัติแทน)</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <span>📐 แสดงเส้นเล็งกึ่งกลางหน้า (เฉพาะตอนปรับตัวอย่าง)</span>
+          <input type="checkbox" id="chkPreviewCenterGuide" checked onchange="refreshLiveCertPreview()" />
+        </div>
+        <div class="form-group">
+          <label style="font-size:0.84rem;">ทดลองพิมพ์ชื่อทดสอบ (เช่น ชื่อสั้นไม่มีนามสกุล / ชื่อยาว):</label>
+          <input type="text" id="previewSampleName" value="นางสาวมะลิ" oninput="refreshLiveCertPreview()" />
+        </div>
+
+        <div class="cert-preview-wrap">
+          <img id="adminCertPreviewImg" alt="ตัวอย่างเกียรติบัตรแบบสด" />
+        </div>
+        <div class="hint" style="text-align:center; margin-bottom:12px;">✨ ตัวอย่างสด — กดปรับแต่ละบรรทัดด้านล่าง ภาพจะอัปเดตทันทีก่อนบันทึก</div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+          <strong>📝 2. ออกแบบบรรทัดข้อความบนประกาศฯ</strong>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addCertLayer()">+ เพิ่มบรรทัดข้อความใหม่</button>
+        </div>
+
+        <div id="adminCertLayersList"></div>
+
+        <details class="designer-box" style="margin-top:12px;">
+          <summary style="cursor:pointer; font-weight:600;">🎨 ตั้งค่ากรอบอัตโนมัติ (ใช้เฉพาะกรณีไม่ได้แนบไฟล์เทมเพลตเอง)</summary>
+          <div class="form-group" style="margin-top:10px;">
+            <label>รูปแบบกรอบ</label>
+            <select id="cfgCertStyle" onchange="refreshLiveCertPreview()">
+              <option value="classic">กรอบคู่คลาสสิก</option>
+              <option value="modern">โมเดิร์นเรขาคณิต</option>
+              <option value="ribbon">แถบหัวริบบิ้น</option>
+            </select>
+          </div>
+          <div class="two-col form-group">
+            <div><label>สีหลัก</label><input type="color" id="cfgCertPrimary" oninput="refreshLiveCertPreview()" /></div>
+            <div><label>สีเน้น</label><input type="color" id="cfgCertAccent" oninput="refreshLiveCertPreview()" /></div>
+          </div>
+          <div class="form-group"><label>ชื่อผู้ลงนาม</label><input type="text" id="cfgSignerName" oninput="refreshLiveCertPreview()" /></div>
+          <div class="form-group"><label>ตำแหน่งผู้ลงนาม</label><input type="text" id="cfgSignerTitle" oninput="refreshLiveCertPreview()" /></div>
+        </details>
+
+        <button type="button" class="btn btn-success" onclick="saveAllSettings()">💾 บันทึกดีไซน์ประกาศนียบัตรทั้งหมด</button>
+      </div>
+
+      <!-- TAB 3: QUESTIONS -->
+      <div id="adminTabQuestions" class="hidden">
+        <div class="designer-box" style="background:#f5f3ff; border-color:#c4b5fd;">
+          <h3 style="margin:0 0 6px; font-size:1rem; color:#4c1d95;">&lt;/&gt; เพิ่มข้อสอบด้วยการวางโค้ดรูปแบบ q(...) ได้เลย</h3>
+          <div class="hint" style="margin-bottom:8px; color:#334155;">
+            วางโค้ดรูปแบบ <code>q('ข้อที่ 1: คำถาม?', 'ก', 'ข', 'ค', 'ง', 0),</code> (เลขท้าย <code>0=ก, 1=ข, 2=ค, 3=ง</code>)
+          </div>
+          <textarea id="qCodeInput" rows="6" class="code-box" placeholder="ตัวอย่าง:&#10;q('ข้อที่ 1: คำถามทดสอบ?', 'ตัวเลือก ก', 'ตัวเลือก ข', 'ตัวเลือก ค', 'ตัวเลือก ง', 0),&#10;q('ข้อที่ 2: คำถามที่ 2?', 'ตัวเลือก ก', 'ตัวเลือก ข', 'ตัวเลือก ค', 'ตัวเลือก ง', 1)"></textarea>
+
+          <div class="toggle-row" style="background:#ffffff; margin-top:10px;">
+            <span style="font-size:0.86rem;">ตัดคำนำหน้า <code>ข้อที่ X:</code> ออกอัตโนมัติ (แนะนำเมื่อเปิดสุ่มข้อ)</span>
+            <input type="checkbox" id="qCodeStripPrefix" checked />
+          </div>
+
+          <div class="two-col" style="margin-top:8px;">
+            <select id="qCodeImportMode">
+              <option value="append">เพิ่มต่อท้ายข้อเดิม</option>
+              <option value="replace">แทนที่ข้อสอบทั้งหมด</option>
+            </select>
+            <button type="button" class="btn btn-primary" onclick="inspectQCode()">🔍 ตรวจสอบโค้ดที่วาง</button>
+          </div>
+
+          <div id="qCodePreviewWrap" class="hidden" style="margin-top:12px; background:#ffffff; padding:12px; border-radius:10px; border:1px solid #cbd5e1;">
+            <div id="qCodePreviewSummary" style="font-weight:700; margin-bottom:8px; color:var(--success);"></div>
+            <div id="qCodePreviewList" style="max-height:200px; overflow-y:auto; font-size:0.85rem; margin-bottom:10px;"></div>
+            <button type="button" class="btn btn-success" onclick="confirmImportQCode()">💾 ยืนยันบันทึกข้อสอบที่ตรวจพบลงฐานข้อมูล</button>
+          </div>
+        </div>
+
+        <div style="background:#eff6ff; padding:14px; border-radius:12px; margin-bottom:16px;">
+          <h3 style="margin:0 0 10px; font-size:1rem;" id="qFormTitle">+ เพิ่มข้อสอบรายข้อ</h3>
+          <input type="hidden" id="editQuestionIndex" value="-1" />
+          <div class="form-group"><label>โจทย์คำถาม</label><textarea id="newQText" rows="2" placeholder="พิมพ์คำถาม..."></textarea></div>
+          <div class="form-group"><label>ตัวเลือก ก.</label><input type="text" id="opt0" /></div>
+          <div class="form-group"><label>ตัวเลือก ข.</label><input type="text" id="opt1" /></div>
+          <div class="form-group"><label>ตัวเลือก ค.</label><input type="text" id="opt2" /></div>
+          <div class="form-group"><label>ตัวเลือก ง.</label><input type="text" id="opt3" /></div>
+          <div class="form-group">
+            <label>เฉลยข้อที่ถูกต้อง</label>
+            <select id="newQAnswer">
+              <option value="0">ก. (0)</option><option value="1">ข. (1)</option>
+              <option value="2">ค. (2)</option><option value="3">ง. (3)</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary" onclick="saveAdminQuestion()">บันทึกข้อสอบนี้</button>
+            <button type="button" class="btn btn-outline hidden" id="btnCancelEditQ" onclick="cancelEditQuestion()">ยกเลิก</button>
+          </div>
+        </div>
+
+        <div id="adminQuestionsList"></div>
+      </div>
+
+      <!-- TAB 4: EVALUATION BUILDER -->
+      <div id="adminTabEval" class="hidden">
+        <div class="designer-box">
+          <h3 style="margin:0 0 10px; font-size:1rem;">📝 ตั้งค่าแบบประเมินก่อนรับประกาศนียบัตร</h3>
+          <div class="toggle-row" style="background:#ffffff;">
+            <div>
+              <strong>เปิดใช้แบบประเมินก่อนขึ้นประกาศนียบัตร</strong>
+              <div class="hint" style="margin:0;">ต้องทำแบบประเมินให้เสร็จก่อน จึงจะแสดงประกาศนียบัตร</div>
+            </div>
+            <input type="checkbox" id="cfgEvalEnabled" />
+          </div>
+          <div class="form-group"><label>หัวข้อหน้าแบบประเมิน</label><input type="text" id="cfgEvalTitle" /></div>
+          <div class="form-group"><label>คำชี้แจงแบบประเมิน</label><textarea id="cfgEvalDesc" rows="2"></textarea></div>
+          <button type="button" class="btn btn-success" onclick="saveAllSettings()">💾 บันทึกการตั้งค่าแบบประเมิน</button>
+        </div>
+
+        <div class="designer-box" style="background:#eff6ff;">
+          <h3 style="margin:0 0 10px; font-size:1rem;" id="evalFormTitle">+ เพิ่มหัวข้อแบบประเมินใหม่</h3>
+          <input type="hidden" id="editEvalIndex" value="-1" />
+          <div class="form-group"><label>หัวข้อคำถามประเมิน</label><input type="text" id="evLabel" placeholder="เช่น ความพึงพอใจต่อวิทยากร" /></div>
+          <div class="form-group">
+            <label>รูปแบบคำตอบ</label>
+            <select id="evType" onchange="onEvalTypeChange()">
+              <option value="rating5">ระดับความพึงพอใจ 5 ระดับ (ปรับชื่อตัวเลือกได้)</option>
+              <option value="radio">ตัวเลือกกำหนดเอง (เลือก 1 ข้อ)</option>
+              <option value="checkbox">ตัวเลือกกำหนดเอง (เลือกได้หลายข้อ)</option>
+              <option value="textarea">ช่องข้อความยาว / ข้อเสนอแนะ</option>
+            </select>
+          </div>
+
+          <div id="evOptionsWrap">
+            <div class="form-group">
+              <label>รายการตัวเลือก (บรรทัดละ 1 ตัวเลือก)</label>
+              <textarea id="evOptions" rows="5">มากที่สุด (5)&#10;มาก (4)&#10;ปานกลาง (3)&#10;น้อย (2)&#10;น้อยที่สุด (1)</textarea>
+            </div>
+            <div class="toggle-row" style="background:#ffffff;">
+              <span>เพิ่มตัวเลือก "อื่นๆ: [ช่องให้พิมพ์]"</span>
+              <input type="checkbox" id="evAllowOther" />
+            </div>
+          </div>
+
+          <div class="toggle-row" style="background:#ffffff;">
+            <span>บังคับตอบหัวข้อนี้ (Required *)</span>
+            <input type="checkbox" id="evRequired" checked />
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary" onclick="saveEvalFieldItem()">เพิ่ม/อัปเดตหัวข้อประเมิน</button>
+            <button type="button" class="btn btn-outline hidden" id="btnCancelEvalEdit" onclick="cancelEvalEdit()">ยกเลิก</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong>รายการหัวข้อแบบประเมินทั้งหมด</strong>
+          <button type="button" class="btn btn-success btn-sm" onclick="saveAllSettings()">💾 บันทึกขึ้นฐานข้อมูล</button>
+        </div>
+        <div id="adminEvalList"></div>
+      </div>
+
+      <!-- TAB 5: RULES & SETTINGS -->
+      <div id="adminTabSettings" class="hidden">
+        <div class="form-group">
+          <label>จำนวนข้อที่นำมาสอบจริง (ตั้ง 20 หรือ 0 เพื่อใช้ทุกข้อในคลัง)</label>
+          <input type="number" id="cfgQuizLimit" min="0" max="500" />
+        </div>
+
+        <div class="form-group">
+          <label>นโยบายป้องกันการสอบซ้ำ (ตรวจสอบจากรหัสนักศึกษา)</label>
+          <select id="cfgDuplicatePolicy">
+            <option value="block_if_passed">ห้ามสอบซ้ำหากเคย "สอบผ่าน" แล้ว (ดูเกียรติบัตรเดิมได้)</option>
+            <option value="block_all_attempts">จำกัดสิทธิ์สอบได้เพียง 1 ครั้งเท่านั้น</option>
+            <option value="allow_all">อนุญาตให้สอบซ้ำได้ไม่จำกัดครั้ง</option>
+          </select>
+        </div>
+
+        <div class="toggle-row">
+          <div><strong>แสดงเฉลยคำตอบหลังส่งข้อสอบ</strong><div class="hint" style="margin:0;">แสดงเฉลยรายข้อหลังทำแบบประเมินเสร็จ</div></div>
+          <input type="checkbox" id="cfgShowAnswerReview" />
+        </div>
+        <div class="toggle-row">
+          <div><strong>สุ่มลำดับคำถาม (Shuffle Questions)</strong><div class="hint" style="margin:0;">แต่ละคนได้ลำดับข้อไม่เหมือนกัน</div></div>
+          <input type="checkbox" id="cfgShuffleQ" />
+        </div>
+        <div class="toggle-row">
+          <div><strong>สลับลำดับตัวเลือก ก-ง (Shuffle Choices)</strong><div class="hint" style="margin:0;">สลับตำแหน่งตัวเลือกในแต่ละข้ออัตโนมัติ</div></div>
+          <input type="checkbox" id="cfgShuffleOpts" />
+        </div>
+
+        <div class="form-group"><label>เกณฑ์คะแนนผ่านขั้นต่ำ (%) — ตั้ง 0 เพื่อรับทันทีทุกคน</label><input type="number" id="cfgPassPercent" min="0" max="100" /></div>
+        <div class="form-group"><label>รหัสผ่านแอดมิน (PIN)</label><input type="text" id="cfgAdminPin" /></div>
+        <button type="button" class="btn btn-success" onclick="saveAllSettings()">💾 บันทึกกติกาการสอบ</button>
+      </div>
+
+      <!-- TAB 6: RESULTS & EVALUATIONS -->
+      <div id="adminTabResults" class="hidden">
+        <div class="designer-box" style="padding:12px;">
+          <div style="font-size:0.86rem; margin-bottom:6px;">
+            กำลังดูข้อมูลจากชีต: <strong id="resActiveSheetText">ค่าเริ่มต้น</strong>
+          </div>
+          <select id="resProjectSelect" onchange="switchProjectSheet(this.value)" style="background:#fff;"></select>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportResultsCSV()">⬇️ ดาวน์โหลดผลสอบ (CSV)</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="exportEvaluationsCSV()">⬇️ ดาวน์โหลดผลประเมิน (CSV)</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearSubmissions()">ล้างผลสอบ</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearEvaluations()">ล้างผลประเมิน</button>
+        </div>
+
+        <h3 style="font-size:1rem; margin:8px 0;">📊 ประวัติผลสอบ (<span id="resSubLen">0</span>)</h3>
+        <div id="adminResultsList" style="margin-bottom:18px;"></div>
+
+        <h3 style="font-size:1rem; margin:8px 0;">📝 ประวัติผลประเมิน (<span id="resEvalLen">0</span>)</h3>
+        <div id="adminEvalsList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas id="certCanvas" width="1400" height="990" style="display:none;"></canvas>
+
+<script>
+  /* =========================================================================
+     นำลิงก์ Web App URL (/exec) จาก Google Apps Script มาวางในเครื่องหมายคำพูดด้านล่างนี้
+     ========================================================================= */
+  const GAS_API_URL = "";
+
+  const LOCAL_FALLBACK_FIELDS = [
+    { id: "f_id", label: "รหัสนักศึกษา", hint: "กรอกรหัสนักศึกษาเป็นตัวเลข 10 หลัก", type: "student_id", required: true, allowOther: false, options: [], role: "unique_id" },
+    { id: "f_prefix", label: "คำนำหน้านาม", hint: "", type: "radio", required: true, allowOther: false, options: ["เด็กชาย", "เด็กหญิง", "นาย", "นางสาว", "นาง"], role: "prefix" },
+    { id: "f_name", label: "ชื่อ - นามสกุล", hint: "(ไม่ต้องใส่คำนำหน้านาม • กรณีไม่มีนามสกุลให้กรอกเฉพาะชื่อ)", type: "name_letters", required: true, allowOther: false, options: [], role: "cert_name" },
+    { id: "f_age", label: "ช่วงอายุ", hint: "", type: "radio", required: true, allowOther: false, options: ["ต่ำกว่า 15 ปี", "16-30", "31-45", "46-60", "60 ปีขึ้นไป"], role: "none" },
+    { id: "f_edu", label: "ระดับการศึกษา", hint: "", type: "radio", required: true, allowOther: true, options: ["ประถมศึกษา", "มัธยมศึกษาตอนต้น", "มัธยมศึกษาตอนปลาย", "ประกาศนียบัตรวิชาชีพ / ปวส. / อนุปริญญา", "ปริญญาตรี"], role: "none" }
+  ];
+
+  const LOCAL_FALLBACK_EVAL = [
+    { id: "ev_1", label: "1. ความพึงพอใจต่อเนื้อหาสาระและองค์ความรู้ที่ได้รับ", type: "rating5", required: true, allowOther: false, options: ["มากที่สุด (5)", "มาก (4)", "ปานกลาง (3)", "น้อย (2)", "น้อยที่สุด (1)"] },
+    { id: "ev_2", label: "2. ความสะดวกในการใช้งานระบบแบบทดสอบออนไลน์", type: "rating5", required: true, allowOther: false, options: ["มากที่สุด (5)", "มาก (4)", "ปานกลาง (3)", "น้อย (2)", "น้อยที่สุด (1)"] },
+    { id: "ev_3", label: "3. ประโยชน์ที่ได้รับและการนำไปประยุกต์ใช้ในชีวิตประจำวัน", type: "rating5", required: true, allowOther: false, options: ["มากที่สุด (5)", "มาก (4)", "ปานกลาง (3)", "น้อย (2)", "น้อยที่สุด (1)"] },
+    { id: "ev_4", label: "4. ข้อเสนอแนะเพิ่มเติมเพื่อการพัฒนาการจัดกิจกรรม", type: "textarea", required: false, allowOther: false, options: [] }
+  ];
+
+  const DEFAULT_FONT = '"TH SarabunPSK", "TH Sarabun New", "Sarabun", sans-serif';
+
+  const LOCAL_FALLBACK_LAYERS = [
+    { id: "l_name", text: "{name}", font: DEFAULT_FONT, size: 68, color: "#0f172a", bold: true, italic: false, align: "center", x: 50, y: 43, maxWidth: 85 },
+    { id: "l_desc", text: "ได้ผ่านการทำแบบทดสอบกิจกรรม \"{title}\"", font: DEFAULT_FONT, size: 32, color: "#1e293b", bold: false, italic: false, align: "center", x: 50, y: 53, maxWidth: 82 },
+    { id: "l_score", text: "รหัสนักศึกษา {id} • คะแนน {score}/{total} ({percent}%) • วันที่ {date}", font: DEFAULT_FONT, size: 28, color: "#334155", bold: false, italic: false, align: "center", x: 50, y: 61, maxWidth: 85 },
+    { id: "l_meta", text: "เลขที่อ้างอิง: {certId}", font: DEFAULT_FONT, size: 22, color: "#475569", bold: false, italic: false, align: "center", x: 50, y: 90, maxWidth: 85 }
+  ];
+
+  const LOCAL_FALLBACK_CFG = {
+    activeProjectSheet: "",
+    title: "กิจกรรมส่งเสริมการอ่านออนไลน์ และแบบทดสอบความรู้ (20 ข้อ)",
+    desc: "คำชี้แจง\n1. กิจกรรมส่งเสริมการอ่านผ่านระบบออนไลน์เป็นส่วนหนึ่งของงานการเรียนรู้ตลอดชีวิต\n2. ผู้เข้าร่วมกิจกรรมจะต้องทำแบบทดสอบ 20 ข้อ ผ่านเกณฑ์ที่กำหนด และทำแบบประเมินความพึงพอใจ จากนั้นจะได้รับเกียรติบัตรทันทีบนหน้าจอ",
+    org: "ห้องสมุดประชาชนอำเภอคลองหลวง จังหวัดปทุมธานี",
+    pageBgColor: "#eef2ff",
+    headerColor: "#4338ca",
+    ebookLabel: "",
+    ebookUrl: "",
+    signerName: "ผู้อำนวยการสถานศึกษา",
+    signerTitle: "ผู้บริหารหน่วยงาน",
+    passPercent: "70",
+    quizLimit: "20",
+    adminPin: "1234",
+    shuffleQuestions: "true",
+    shuffleOptions: "true",
+    duplicatePolicy: "block_if_passed",
+    showAnswerReview: "true",
+    evalEnabled: "true",
+    evalTitle: "แบบประเมินความพึงพอใจต่อกิจกรรม",
+    evalDesc: "กรุณาตอบแบบประเมินด้านล่างให้ครบถ้วน เพื่อรับประกาศนียบัตรทันที",
+    formFieldsJson: JSON.stringify(LOCAL_FALLBACK_FIELDS),
+    evalFieldsJson: JSON.stringify(LOCAL_FALLBACK_EVAL),
+    certLayersJson: JSON.stringify(LOCAL_FALLBACK_LAYERS),
+    certStyle: "classic",
+    certPrimaryColor: "#1e3a8a",
+    certAccentColor: "#b45309",
+    certTemplateUrl: "",
+    infographicUrl: "",
+    logoUrl: ""
+  };
+
+  const LOCAL_FALLBACK_QS = [
+    { id: "q1", q: "รหัสผ่าน (Password) ที่มีความปลอดภัยสูงควรมีลักษณะอย่างไร?", opts: ["ใช้วันเดือนปีเกิดเพื่อให้จำง่าย", "ใช้ตัวเลขอย่างเดียว 6 หลัก", "ผสมตัวพิมพ์ใหญ่ เล็ก ตัวเลข และสัญลักษณ์ อย่างน้อย 8-12 ตัว", "ใช้ชื่อเล่นตามด้วย 1234"], ans: 2 },
+    { id: "q2", q: "การยืนยันตัวตนแบบ 2 ขั้นตอน (2FA) ช่วยป้องกันเรื่องใดได้มากที่สุด?", opts: ["ป้องกันหน้าจอแตก", "ป้องกันผู้ไม่หวังดีเข้าสู่ระบบแม้รู้รหัสผ่าน", "เพิ่มความเร็วอินเทอร์เน็ต", "ช่วยประหยัดแบตเตอรี่"], ans: 1 },
+    { id: "q3", q: "ข้อใดคือพฤติกรรมแบบ Phishing (ฟิชชิง)?", opts: ["การอัปเดตซอฟต์แวร์สม่ำเสมอ", "การส่งลิงก์ปลอมเพื่อหลอกขโมยรหัสผ่านหรือข้อมูลส่วนตัว", "การสำรองข้อมูลลง Cloud", "การใช้สาย LAN แทน Wi-Fi"], ans: 1 },
+    { id: "q4", q: "หากได้รับอีเมลอ้างว่ามาจากธนาคารให้กดลิงก์เพื่อยืนยันบัญชีด่วน ควรทำอย่างไร?", opts: ["รีบกรอกข้อมูลทันที", "ส่งต่อให้เพื่อนดู", "ไม่กดลิงก์ และตรวจสอบผ่านแอปทางการหรือโทรสอบถามธนาคาร", "ตอบกลับอีเมลเพื่อถามรหัส"], ans: 2 },
+    { id: "q5", q: "สัญลักษณ์รูปแม่กุญแจและคำว่า HTTPS บนแถบ URL หมายถึงอะไร?", opts: ["เว็บไซต์กำลังปิดปรับปรุง", "การเชื่อมต่อระหว่างเบราว์เซอร์กับเว็บไซต์มีการเข้ารหัสข้อมูล", "เว็บไซต์นี้โหลดฟรีทุกอย่าง", "ต้องเสียค่าบริการรายเดือน"], ans: 1 },
+    { id: "q6", q: "การเชื่อมต่อ Wi-Fi สาธารณะแบบฟรี ควรหลีกเลี่ยงกิจกรรมใดมากที่สุด?", opts: ["อ่านข่าวทั่วไป", "ค้นหาเส้นทางแผนที่", "ทำธุรกรรมการเงินหรือกรอกข้อมูลสำคัญ", "ดูพยากรณ์อากาศ"], ans: 2 },
+    { id: "q7", q: "Cloud Storage (เช่น Google Drive, OneDrive) มีประโยชน์หลักอย่างไร?", opts: ["ทำให้ CPU แรงขึ้น", "เก็บและเข้าถึงไฟล์จากอุปกรณ์ใดก็ได้ผ่านอินเทอร์เน็ต", "ใช้สแกนไวรัสอัตโนมัติ", "แทนที่การ์ดจอได้"], ans: 1 },
+    { id: "q8", q: "กฎหมายที่เกี่ยวข้องกับการคุ้มครองข้อมูลส่วนบุคคลของประเทศไทยคือข้อใด?", opts: ["PDPA", "HTML", "HTTP", "USB"], ans: 0 },
+    { id: "q9", q: "ข้อใดถือเป็นข้อมูลส่วนบุคคลที่มีความอ่อนไหว (Sensitive Data)?", opts: ["สีที่ชอบ", "ประวัติสุขภาพและข้อมูลชีวมิติ (ลายนิ้วมือ/ใบหน้า)", "ยี่ห้อโทรศัพท์ที่ใช้", "ชื่อเมนูอาหารโปรด"], ans: 1 },
+    { id: "q10", q: "การอัปเดตระบบปฏิบัติการและแอปพลิเคชันสม่ำเสมอมีผลดีอย่างไร?", opts: ["อุดช่องโหว่ความปลอดภัยและเพิ่มประสิทธิภาพการทำงาน", "ทำให้เครื่องช้าลงเสมอ", "ลบไฟล์งานทั้งหมด", "เปลี่ยนรหัสผ่านให้อัตโนมัติ"], ans: 0 },
+    { id: "q11", q: "ไฟล์นามสกุลใดมักใช้สำหรับเอกสารที่ต้องการคงรูปแบบการจัดหน้าไม่ให้เพี้ยน?", opts: [".mp3", ".jpg", ".pdf", ".exe"], ans: 2 },
+    { id: "q12", q: "เมื่อใช้งานคอมพิวเตอร์สาธารณะเสร็จแล้ว สิ่งสำคัญที่ต้องทำคือข้อใด?", opts: ["ปิดหน้าจออย่างเดียว", "ออกจากระบบ (Log out) ทุกบัญชีที่ล็อกอินไว้", "ดึงปลั๊กไฟออกทันที", "เปลี่ยนวอลเปเปอร์หน้าจอ"], ans: 1 },
+    { id: "q13", q: "โปรแกรมประเภทใดที่ออกแบบมาเพื่อเรียกค่าไถ่ข้อมูลด้วยการเข้ารหัสไฟล์?", opts: ["Antivirus", "Ransomware", "Spreadsheet", "Browser"], ans: 1 },
+    { id: "q14", q: "มารยาททางดิจิทัล (Digital Etiquette) ที่ดีในการสื่อสารออนไลน์คือข้อใด?", opts: ["แคปข้อความส่วนตัวผู้อื่นมาประจาน", "ใช้ภาษาสุภาพ เคารพสิทธิและความเป็นส่วนตัวของผู้อื่น", "ส่งข้อความลูกโซ่ทุกวัน", "เผยแพร่ข่าวลือโดยไม่ตรวจสอบ"], ans: 1 },
+    { id: "q15", q: "ก่อนแชร์ข่าวสารบนโซเชียลมีเดีย ควรปฏิบัติตามข้อใดมากที่สุด?", opts: ["แชร์ทันทีที่เห็นพาดหัวข่าว", "ตรวจสอบแหล่งที่มาและข้อเท็จจริงจากหลายแหล่งที่น่าเชื่อถือ", "แชร์เฉพาะข่าวที่ดราม่า", "ใส่ความคิดเห็นโจมตีผู้เขียน"], ans: 1 },
+    { id: "q16", q: "ปุ่มลัดใดบนคีย์บอร์ด Windows ใช้สำหรับ 'คัดลอก' (Copy)?", opts: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"], ans: 2 },
+    { id: "q17", q: "ข้อใดไม่ใช่ซอฟต์แวร์ประเภท Web Browser?", opts: ["Google Chrome", "Microsoft Edge", "Safari", "Adobe Photoshop"], ans: 3 },
+    { id: "q18", q: "การสำรองข้อมูล (Backup) ตามหลัก 3-2-1 ควรเก็บสำเนาไว้อย่างน้อยกี่ชุด?", opts: ["1 ชุด", "2 ชุด", "3 ชุด", "ไม่ต้องสำรอง"], ans: 2 },
+    { id: "q19", q: "AI (Artificial Intelligence) ย่อมาจากคำว่าอะไร?", opts: ["Automatic Internet", "Artificial Intelligence", "Advanced Input", "Active Information"], ans: 1 },
+    { id: "q20", q: "หากต้องการนำภาพจากอินเทอร์เน็ตมาใช้โดยไม่ละเมิดลิขสิทธิ์ ควรเลือกภาพแบบใด?", opts: ["ภาพที่มีลายน้ำ", "ภาพที่ระบุสัญญาอนุญาตให้ใช้ฟรี (เช่น Creative Commons / CC0)", "ภาพทุกภาพบน Google ค้นหา", "ภาพที่ลบชื่อเจ้าของออกแล้ว"], ans: 1 }
+  ];
+
+  let config = Object.assign({}, LOCAL_FALLBACK_CFG);
+  let assets = { certTemplateData: "", infographicData: "", logoData: "" };
+  let dirtyAssets = {};
+  let formFields = JSON.parse(JSON.stringify(LOCAL_FALLBACK_FIELDS));
+  let evalFields = JSON.parse(JSON.stringify(LOCAL_FALLBACK_EVAL));
+  let certLayers = JSON.parse(JSON.stringify(LOCAL_FALLBACK_LAYERS));
+  let openLayerIdx = 0;
+  let questions = [];
+  let sessionQuestions = [];
+  let submissions = [];
+  let evaluations = [];
+  let projectSheets = [""];
+  let adminPinSession = "";
+  let currentStudent = null;
+  let userAnswers = {};
+  let latestExamRes = null;
+  let latestCertDataUrl = "";
+  let isSubmitting = false;
+  let cachedPreviousCheck = null;
+  let pendingParsedQCode = [];
+
+  const isGASInternal = typeof google !== "undefined" && google.script && google.script.run;
+  const isRemoteGAS = Boolean(GAS_API_URL && GAS_API_URL.trim().startsWith("http"));
+  const useOnlineDB = isGASInternal || isRemoteGAS;
+
+  /* ================= API BRIDGE ================= */
+  function setLoading(show, text) {
+    document.getElementById("loadingText").textContent = text || "กำลังดำเนินการ...";
+    document.getElementById("loadingOverlay").classList.toggle("hidden", !show);
+  }
+
+  async function callBackend(payload) {
+    if (isGASInternal) {
+      return new Promise((resolve, reject) => {
+        google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler((err) => reject(new Error(err.message || "Apps Script Error")))
+          .apiCallFromHtml(payload);
+      });
+    }
+    if (isRemoteGAS) {
+      const resp = await fetch(GAS_API_URL.trim(), {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const text = await resp.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error("เชื่อมต่อ Google Sheets ไม่ได้ กรุณาเช็กว่า Deploy Apps Script เป็น 'ทุกคน (Anyone)' และใช้ลิงก์ /exec");
+      }
+    }
+    return localMockApi(payload);
+  }
+
+  function localMockApi(body) {
+    const lsCfg = JSON.parse(localStorage.getItem("demo_cfg_v7") || "null") || LOCAL_FALLBACK_CFG;
+    const lsAssets = JSON.parse(localStorage.getItem("demo_assets_v7") || "null") || { certTemplateData: "", infographicData: "", logoData: "" };
+    const lsQs = JSON.parse(localStorage.getItem("demo_qs_v7") || "null") || LOCAL_FALLBACK_QS;
+    const lsSubs = JSON.parse(localStorage.getItem("demo_subs_v7") || "[]");
+    const lsEvals = JSON.parse(localStorage.getItem("demo_evals_v7") || "[]");
+
+    if (body.action === "getPublic") return { ok: true, config: lsCfg, assets: lsAssets, questions: lsQs };
+
+    if (body.action === "checkEligibility") {
+      const policy = lsCfg.duplicatePolicy || "block_if_passed";
+      const t = String(body.uniqueId || "").trim().toLowerCase();
+      const match = lsSubs.filter((s) => String(s.uniqueId).trim().toLowerCase() === t);
+      if (policy === "block_if_passed") {
+        const p = match.find((s) => s.passed);
+        if (p) {
+          const doneEval = lsEvals.some((ev) => ev.certId === p.certId || ev.uniqueId === p.uniqueId);
+          return { ok: true, eligible: false, reason: "already_passed", record: p, needsEval: !doneEval };
+        }
+      } else if (policy === "block_all_attempts" && match.length > 0) {
+        const r = match[0];
+        const doneEval = lsEvals.some((ev) => ev.certId === r.certId || ev.uniqueId === r.uniqueId);
+        return { ok: true, eligible: false, reason: "already_attempted", record: r, needsEval: r.passed ? !doneEval : false };
+      }
+      return { ok: true, eligible: true };
+    }
+
+    if (body.action === "submitExam") {
+      let score = 0;
+      const map = {};
+      lsQs.forEach((q) => { map[q.id] = Number(q.ans); });
+      const seen = {};
+      body.answers.forEach((a) => {
+        if (!seen[a.id] && map[a.id] !== undefined) {
+          seen[a.id] = true;
+          if (map[a.id] === Number(a.selectedOrigIdx)) score++;
+        }
+      });
+      const limitCfg = Number(lsCfg.quizLimit) || 0;
+      const total = (limitCfg > 0 && limitCfg < lsQs.length) ? limitCfg : lsQs.length;
+      const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+      const passed = percent >= Number(lsCfg.passPercent || 0);
+      const certId = passed ? `CERT-DEMO-${Math.floor(100000 + Math.random() * 900000)}` : "-";
+      const ts = new Date().toLocaleString("th-TH");
+      lsSubs.unshift({
+        timestamp: ts, uniqueId: body.uniqueId, fullName: body.fullName,
+        score, total, percent, passed, certId, extraFields: body.extraFields || {}
+      });
+      localStorage.setItem("demo_subs_v7", JSON.stringify(lsSubs));
+      return {
+        ok: true, score, total, percent, passed, certId, timestamp: ts,
+        correctMap: String(lsCfg.showAnswerReview) === "true" ? map : null
+      };
+    }
+
+    if (body.action === "submitEvaluation") {
+      const ts = new Date().toLocaleString("th-TH");
+      const summary = Object.keys(body.evalData || {}).map((k) => `${k}: ${body.evalData[k]}`).join(" | ");
+      lsEvals.unshift({
+        timestamp: ts, uniqueId: body.uniqueId, fullName: body.fullName,
+        certId: body.certId, evalData: body.evalData || {}, evalSummary: summary
+      });
+      localStorage.setItem("demo_evals_v7", JSON.stringify(lsEvals));
+      return { ok: true, timestamp: ts };
+    }
+
+    if (String(body.pin) !== String(lsCfg.adminPin)) return { ok: false, error: "รหัสผ่านแอดมินไม่ถูกต้อง" };
+    if (body.action === "adminLogin") {
+      return { ok: true, config: lsCfg, assets: lsAssets, questions: lsQs, submissions: lsSubs, evaluations: lsEvals, projectSheets: [""] };
+    }
+    if (body.action === "adminCreateProjectSheet" || body.action === "adminSwitchProjectSheet") {
+      return { ok: true, activeProjectSheet: body.projectName || "", submissions: lsSubs, evaluations: lsEvals, projectSheets: ["", body.projectName || ""].filter(Boolean) };
+    }
+    if (body.action === "adminSaveQuestions") {
+      localStorage.setItem("demo_qs_v7", JSON.stringify(body.questions));
+      return { ok: true, questions: body.questions };
+    }
+    if (body.action === "adminSaveConfig") {
+      const merged = Object.assign({}, lsCfg, body.config);
+      const nextAssets = Object.assign({}, lsAssets, body.assetUpdates || {});
+      localStorage.setItem("demo_cfg_v7", JSON.stringify(merged));
+      localStorage.setItem("demo_assets_v7", JSON.stringify(nextAssets));
+      return { ok: true, config: merged, assets: nextAssets, projectSheets: [""] };
+    }
+    if (body.action === "adminClearSubmissions") { localStorage.setItem("demo_subs_v7", "[]"); return { ok: true }; }
+    if (body.action === "adminClearEvaluations") { localStorage.setItem("demo_evals_v7", "[]"); return { ok: true }; }
+    return { ok: false, error: "Unknown" };
+  }
+
+  /* ================= INIT & LANDING ================= */
+  async function initApp() {
+    const pill = document.getElementById("dbStatusBadge");
+    if (useOnlineDB) { pill.textContent = "🟢 Google Sheets Online"; pill.classList.remove("local"); }
+    else { pill.textContent = "🟡 โหมดทดสอบ Local"; pill.classList.add("local"); }
+
+    setLoading(true, "กำลังโหลดข้อมูลกิจกรรม...");
+    try {
+      const res = await callBackend({ action: "getPublic" });
+      if (res && res.ok) {
+        config = Object.assign({}, LOCAL_FALLBACK_CFG, res.config);
+        assets = Object.assign({ certTemplateData: "", infographicData: "", logoData: "" }, res.assets);
+        questions = res.questions || [];
+        try { formFields = JSON.parse(config.formFieldsJson || "[]"); } catch (e) { formFields = LOCAL_FALLBACK_FIELDS; }
+        try {
+          const pe = JSON.parse(config.evalFieldsJson || "[]");
+          evalFields = pe.length ? pe : LOCAL_FALLBACK_EVAL;
+        } catch (e) { evalFields = LOCAL_FALLBACK_EVAL; }
+        try {
+          const pl = JSON.parse(config.certLayersJson || "[]");
+          certLayers = pl.length ? pl : LOCAL_FALLBACK_LAYERS;
+        } catch (e) { certLayers = LOCAL_FALLBACK_LAYERS; }
+        syncLandingAndForm();
+      } else {
+        alert((res && res.error) || "โหลดข้อมูลไม่สำเร็จ");
+        syncLandingAndForm();
+      }
+    } catch (err) {
+      alert("เชื่อมต่อฐานข้อมูลไม่สำเร็จ: " + err.message);
+      syncLandingAndForm();
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function escapeHTML(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function linkifyHTML(str) {
+    return escapeHTML(str).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;text-decoration:underline;">$1</a>');
+  }
+
+  function getActiveExamCount() {
+    const lim = Number(config.quizLimit) || 0;
+    return (lim > 0 && lim < questions.length) ? lim : questions.length;
+  }
+
+  function updateStepper(stepNum) {
+    document.getElementById("stepperBar").classList.toggle("hidden", stepNum === 0);
+    for (let i = 1; i <= 4; i++) {
+      const el = document.getElementById(`st${i}`);
+      el.classList.remove("active", "done");
+      if (i < stepNum) el.classList.add("done");
+      else if (i === stepNum) el.classList.add("active");
+    }
+  }
+
+  function syncLandingAndForm() {
+    const hdrColor = config.headerColor || "#4338ca";
+    document.documentElement.style.setProperty("--primary", hdrColor);
+    document.body.style.backgroundColor = config.pageBgColor || "#eef2ff";
+    document.getElementById("heroCardBox").style.borderTopColor = hdrColor;
+    document.getElementById("formSectionBanner").style.backgroundColor = hdrColor;
+    document.getElementById("evalSectionBanner").style.backgroundColor = hdrColor;
+    document.getElementById("btnStartQuiz").style.backgroundColor = hdrColor;
+
+    document.getElementById("topOrgName").textContent = config.org;
+    document.getElementById("heroTitle").textContent = config.title;
+    document.getElementById("heroDesc").innerHTML = linkifyHTML(config.desc || "");
+
+    const logoSrc = assets.logoData || config.logoUrl;
+    const heroLogo = document.getElementById("heroLogoImg");
+    if (logoSrc) { heroLogo.src = logoSrc; heroLogo.classList.remove("hidden"); } else { heroLogo.classList.add("hidden"); }
+
+    const ebookWrap = document.getElementById("ebookBtnWrap");
+    if (config.ebookUrl) {
+      document.getElementById("ebookBtnLink").href = config.ebookUrl;
+      document.getElementById("ebookBtnLink").textContent = "📖 " + (config.ebookLabel || "เปิดอ่านเอกสาร / E-book");
+      ebookWrap.classList.remove("hidden");
+    } else { ebookWrap.classList.add("hidden"); }
+
+    const infoSrc = assets.infographicData || config.infographicUrl;
+    const infoWrap = document.getElementById("infographicWrap");
+    if (infoSrc) { document.getElementById("infographicImg").src = infoSrc; infoWrap.classList.remove("hidden"); }
+    else { infoWrap.classList.add("hidden"); }
+
+    document.getElementById("badgeCount").textContent = `📝 ${getActiveExamCount()} ข้อ`;
+    document.getElementById("badgePass").textContent =
+      Number(config.passPercent) === 0 ? "🎯 ตอบครบรับเกียรติบัตรทันที" : `🎯 เกณฑ์ผ่าน ${config.passPercent}%`;
+
+    const shufQ = String(config.shuffleQuestions) === "true";
+    const shufO = String(config.shuffleOptions) === "true";
+    const shufBadge = document.getElementById("badgeShuffle");
+    shufBadge.classList.toggle("hidden", !shufQ && !shufO);
+    if (shufQ || shufO) shufBadge.textContent = shufQ && shufO ? "🔀 สุ่มข้อ & สลับตัวเลือก" : shufQ ? "🔀 สุ่มข้อ" : "🔀 สลับตัวเลือก";
+
+    const pol = config.duplicatePolicy || "block_if_passed";
+    const dupBadge = document.getElementById("badgeDupPolicy");
+    dupBadge.classList.toggle("hidden", pol === "allow_all");
+    if (pol === "block_if_passed") dupBadge.textContent = "🔒 สอบผ่านแล้วงดทำซ้ำ";
+    else if (pol === "block_all_attempts") dupBadge.textContent = "🔒 สอบได้ 1 ครั้ง";
+
+    updateStepper(1);
+    renderDynamicForm();
+  }
+
+  /* ================= DYNAMIC REGISTRATION FORM ================= */
+  const NAME_REGEX = /^[a-zA-Z\u0E01-\u0E2E\u0E30-\u0E3A\u0E40-\u0E4E\s]+$/;
+
+  function renderDynamicForm() {
+    document.getElementById("dynamicFormContainer").innerHTML = formFields.map((fld, idx) => {
+      const reqMark = fld.required ? '<span class="required">*</span>' : "";
+      const hintHtml = fld.hint ? `<div class="hint">${escapeHTML(fld.hint)}</div>` : "";
+      let inputHtml = "";
+
+      if (fld.type === "radio") {
+        const opts = (fld.options || []).map((opt, oIdx) => `
+          <label class="radio-row" id="rRow_${idx}_${oIdx}">
+            <input type="radio" name="fld_${idx}" value="${escapeHTML(opt)}" onchange="onDynRadioChange(${idx}, ${oIdx}, false)" />
+            <span>${escapeHTML(opt)}</span>
+          </label>
+        `).join("");
+        const otherHtml = fld.allowOther ? `
+          <label class="radio-row" id="rRow_${idx}_other" style="flex-direction:column; align-items:stretch;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <input type="radio" name="fld_${idx}" value="__OTHER__" onchange="onDynRadioChange(${idx}, -1, true)" />
+              <span>อื่นๆ:</span>
+            </div>
+            <input type="text" id="fldOther_${idx}" class="other-input" placeholder="ระบุข้อความ..." oninput="selectOtherRadio(${idx})" />
+          </label>
+        ` : "";
+        inputHtml = `<div class="radio-group">${opts}${otherHtml}</div>`;
+      } else if (fld.type === "dropdown") {
+        const opts = (fld.options || []).map((opt) => `<option value="${escapeHTML(opt)}">${escapeHTML(opt)}</option>`).join("");
+        inputHtml = `<select id="fldInput_${idx}"><option value="">-- กรุณาเลือก --</option>${opts}</select>`;
+      } else if (fld.type === "student_id") {
+        inputHtml = `<input type="text" id="fldInput_${idx}" inputmode="numeric" maxlength="10" placeholder="กรอกรหัสนักศึกษา 10 หลัก" autocomplete="off" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,10)" />`;
+      } else if (fld.type === "email") {
+        inputHtml = `<input type="email" id="fldInput_${idx}" placeholder="example@email.com" autocomplete="email" />`;
+      } else if (fld.type === "name_letters") {
+        inputHtml = `<input type="text" id="fldInput_${idx}" placeholder="เช่น สมชาย ใจดี (กรณีไม่มีนามสกุล ใส่เฉพาะชื่อ)" autocomplete="off" />`;
+      } else {
+        inputHtml = `<input type="text" id="fldInput_${idx}" placeholder="คำตอบของคุณ" autocomplete="off" />`;
+      }
+
+      return `
+        <div class="form-group" id="fldWrap_${idx}">
+          <label>${escapeHTML(fld.label)} ${reqMark}</label>
+          ${hintHtml}
+          <div style="margin-top:6px;">${inputHtml}</div>
+          <div class="error-msg" id="errFld_${idx}"></div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function onDynRadioChange(fldIdx, optIdx, isOther) {
+    (formFields[fldIdx].options || []).forEach((_, i) => {
+      const el = document.getElementById(`rRow_${fldIdx}_${i}`);
+      if (el) el.classList.toggle("checked", !isOther && i === optIdx);
+    });
+    const otherEl = document.getElementById(`rRow_${fldIdx}_other`);
+    if (otherEl) {
+      otherEl.classList.toggle("checked", isOther);
+      if (isOther) document.getElementById(`fldOther_${fldIdx}`).focus();
+    }
+    document.getElementById(`errFld_${fldIdx}`).classList.remove("show");
+  }
+
+  function selectOtherRadio(fldIdx) {
+    const r = document.querySelector(`input[name="fld_${fldIdx}"][value="__OTHER__"]`);
+    if (r) { r.checked = true; onDynRadioChange(fldIdx, -1, true); }
+  }
+
+  document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    document.getElementById("duplicateNoticeBox").classList.add("hidden");
+
+    let valid = true, firstErrIdx = -1;
+    let prefixVal = "", certNameVal = "", uniqueIdVal = "";
+    const extraFields = {};
+
+    formFields.forEach((fld, idx) => {
+      const errEl = document.getElementById(`errFld_${idx}`);
+      let val = "", errMsg = "";
+
+      if (fld.type === "radio") {
+        const checked = document.querySelector(`input[name="fld_${idx}"]:checked`);
+        if (checked) {
+          if (checked.value === "__OTHER__") {
+            val = document.getElementById(`fldOther_${idx}`).value.trim();
+            if (!val) errMsg = "กรุณาระบุข้อความในช่อง อื่นๆ";
+          } else val = checked.value;
+        }
+      } else {
+        const inp = document.getElementById(`fldInput_${idx}`);
+        val = inp ? inp.value.replace(/\s+/g, " ").trim() : "";
+      }
+
+      if (!errMsg && fld.required && !val) {
+        errMsg = `กรุณากรอกหรือเลือก "${fld.label}"`;
+      } else if (!errMsg && val) {
+        if (fld.type === "student_id" && !/^\d{10}$/.test(val)) errMsg = `กรุณากรอกรหัสนักศึกษาให้ครบ 10 หลัก (ปัจจุบัน ${val.length} หลัก)`;
+        else if (fld.type === "name_letters" && !NAME_REGEX.test(val)) errMsg = "ช่องชื่อใส่ได้เฉพาะตัวอักษรภาษาไทย/อังกฤษเท่านั้น";
+        else if (fld.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) errMsg = "รูปแบบอีเมลไม่ถูกต้อง";
+      }
+
+      if (errMsg) {
+        valid = false;
+        if (firstErrIdx === -1) firstErrIdx = idx;
+        errEl.textContent = errMsg;
+        errEl.classList.add("show");
+      } else {
+        errEl.classList.remove("show");
+      }
+
+      if (fld.role === "prefix") prefixVal = val.trim();
+      else if (fld.role === "cert_name") certNameVal = val.replace(/\s+/g, " ").trim();
+      else if (fld.role === "unique_id") uniqueIdVal = val.trim();
+      extraFields[fld.label] = val;
+    });
+
+    if (!valid) {
+      document.getElementById(`fldWrap_${firstErrIdx}`).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const displayFullName = ((prefixVal ? prefixVal : "") + (certNameVal || uniqueIdVal || "ผู้เข้าทดสอบ")).replace(/\s+/g, " ").trim();
+    const effectiveUniqueId = uniqueIdVal || displayFullName;
+
+    setLoading(true, "กำลังตรวจสอบสิทธิ์การเข้าสอบ...");
+    try {
+      const checkRes = await callBackend({ action: "checkEligibility", uniqueId: effectiveUniqueId });
+      if (!checkRes.ok) return alert(checkRes.error || "ตรวจสอบสิทธิ์ไม่สำเร็จ");
+
+      if (!checkRes.eligible) {
+        cachedPreviousCheck = checkRes;
+        const rec = checkRes.record;
+        const box = document.getElementById("duplicateNoticeBox");
+        box.innerHTML = `
+          <div><strong>⚠️ ${checkRes.reason === "already_passed" ? "รหัสนักศึกษานี้เคยสอบผ่านไปแล้ว" : "ใช้สิทธิ์ทำแบบทดสอบครบแล้ว"}</strong></div>
+          <div style="margin-top:4px;">
+            ผู้สอบ: <strong>${escapeHTML(rec.fullName)}</strong> (รหัส ${escapeHTML(rec.uniqueId)})<br>
+            คะแนนเดิม: ${rec.score}/${rec.total} (${rec.percent}%) • ${rec.passed ? "✅ ผ่าน" : "❌ ไม่ผ่าน"}<br>
+            เมื่อวันที่: ${escapeHTML(rec.timestamp)}
+          </div>
+          ${rec.passed ? `<button type="button" class="btn btn-primary btn-sm" style="margin-top:10px;width:100%;" onclick="openPreviousCertificate()">🏅 ${checkRes.needsEval && String(config.evalEnabled) === "true" ? "ทำแบบประเมินและรับประกาศนียบัตรเดิม" : "ดู / ดาวน์โหลดประกาศนียบัตรเดิม"}</button>` : ""}
+        `;
+        box.classList.remove("hidden");
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      currentStudent = { uniqueId: effectiveUniqueId, fullName: displayFullName, extraFields };
+      startQuiz();
+    } catch (err) {
+      alert("เกิดข้อผิดพลาด: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  async function openPreviousCertificate() {
+    if (!cachedPreviousCheck || !cachedPreviousCheck.record) return;
+    const rec = cachedPreviousCheck.record;
+    currentStudent = { uniqueId: rec.uniqueId, fullName: rec.fullName, extraFields: rec.extraFields || {} };
+    latestExamRes = {
+      score: rec.score, total: rec.total, percent: rec.percent,
+      passed: true, certId: rec.certId, timestamp: rec.timestamp, correctMap: null
+    };
+
+    if (cachedPreviousCheck.needsEval && String(config.evalEnabled) === "true" && evalFields.length > 0) {
+      openEvaluationStep();
+      return;
+    }
+
+    await showFinalResultScreen();
+  }
+
+  /* ================= QUIZ & SHUFFLE ================= */
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function showView(viewId) {
+    ["viewRegister", "viewQuiz", "viewEval", "viewResult", "viewAdmin"].forEach((id) => {
+      document.getElementById(id).classList.toggle("hidden", id !== viewId);
+    });
+    if (viewId === "viewRegister") updateStepper(1);
+    else if (viewId === "viewQuiz") updateStepper(2);
+    else if (viewId === "viewEval") updateStepper(3);
+    else if (viewId === "viewResult") updateStepper(4);
+    else updateStepper(0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function startQuiz() {
+    userAnswers = {};
+    const shufQ = String(config.shuffleQuestions) === "true";
+    const shufO = String(config.shuffleOptions) === "true";
+
+    let prepared = questions.map((item) => {
+      const indexedOpts = item.opts.map((text, idx) => ({ text, origIdx: idx }));
+      return { id: item.id, q: item.q, opts: shufO ? shuffleArray(indexedOpts) : indexedOpts };
+    });
+    if (shufQ) prepared = shuffleArray(prepared);
+
+    const limit = getActiveExamCount();
+    sessionQuestions = prepared.slice(0, limit);
+
+    document.getElementById("errQuizSubmit").classList.remove("show");
+    document.getElementById("studentInfoBadge").textContent = currentStudent.fullName;
+
+    const labels = ["ก.", "ข.", "ค.", "ง."];
+    document.getElementById("questionsContainer").innerHTML = sessionQuestions.map((item, qIdx) => {
+      const optsHtml = item.opts.map((opt, dispIdx) => `
+        <label class="option-item" id="optWrap_${qIdx}_${dispIdx}">
+          <input type="radio" name="q_${qIdx}" value="${dispIdx}" onchange="selectAnswer(${qIdx}, ${dispIdx})" />
+          <span><strong>${labels[dispIdx]}</strong> ${escapeHTML(opt.text)}</span>
+        </label>
+      `).join("");
+      return `
+        <div class="card question-card" id="qCard_${qIdx}">
+          <div class="q-title"><span class="q-num">ข้อ ${qIdx + 1}</span><span>${escapeHTML(item.q)}</span></div>
+          <div class="options-list">${optsHtml}</div>
+        </div>
+      `;
+    }).join("");
+
+    updateProgress();
+    showView("viewQuiz");
+  }
+
+  function selectAnswer(qIdx, dispIdx) {
+    userAnswers[qIdx] = sessionQuestions[qIdx].opts[dispIdx].origIdx;
+    document.getElementById(`qCard_${qIdx}`).classList.remove("unanswered-highlight");
+    for (let i = 0; i < 4; i++) {
+      const wrap = document.getElementById(`optWrap_${qIdx}_${i}`);
+      if (wrap) wrap.classList.toggle("selected", i === dispIdx);
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const answered = Object.keys(userAnswers).length;
+    const total = sessionQuestions.length;
+    const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+    document.getElementById("progressText").textContent = `ตอบแล้ว ${answered} / ${total} ข้อ`;
+    document.getElementById("progressFill").style.width = `${pct}%`;
+  }
+
+  async function submitQuiz() {
+    if (isSubmitting) return;
+    const total = sessionQuestions.length;
+    let firstMissing = -1;
+    for (let i = 0; i < total; i++) {
+      const card = document.getElementById(`qCard_${i}`);
+      if (userAnswers[i] === undefined) {
+        card.classList.add("unanswered-highlight");
+        if (firstMissing === -1) firstMissing = i;
+      } else {
+        card.classList.remove("unanswered-highlight");
+      }
+    }
+
+    const errBox = document.getElementById("errQuizSubmit");
+    if (firstMissing !== -1) {
+      errBox.textContent = `กรุณาตอบคำถามให้ครบทุกข้อ (ยังขาดข้อที่ ${firstMissing + 1})`;
+      errBox.classList.add("show");
+      document.getElementById(`qCard_${firstMissing}`).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    errBox.classList.remove("show");
+
+    isSubmitting = true;
+    document.getElementById("btnSubmitQuiz").disabled = true;
+    setLoading(true, "กำลังตรวจคำตอบ...");
+
+    try {
+      const res = await callBackend({
+        action: "submitExam",
+        uniqueId: currentStudent.uniqueId,
+        fullName: currentStudent.fullName,
+        extraFields: currentStudent.extraFields,
+        answers: sessionQuestions.map((sq, idx) => ({ id: sq.id, selectedOrigIdx: userAnswers[idx] }))
+      });
+      if (!res.ok) throw new Error(res.error || "บันทึกคะแนนไม่สำเร็จ");
+
+      latestExamRes = res;
+
+      if (res.passed && String(config.evalEnabled) === "true" && evalFields.length > 0) {
+        openEvaluationStep();
+      } else {
+        await showFinalResultScreen();
+      }
+    } catch (err) {
+      alert("เกิดข้อผิดพลาด: " + err.message);
+    } finally {
+      isSubmitting = false;
+      document.getElementById("btnSubmitQuiz").disabled = false;
+      setLoading(false);
+    }
+  }
+
+  /* ================= PRE-CERTIFICATE EVALUATION ================= */
+  function openEvaluationStep() {
+    document.getElementById("evalScoreSub").textContent =
+      `คุณทำได้ ${latestExamRes.score} / ${latestExamRes.total} คะแนน (${latestExamRes.percent}%)`;
+    document.getElementById("evalTitleText").textContent = config.evalTitle || "แบบประเมินความพึงพอใจต่อกิจกรรม";
+    document.getElementById("evalDescText").textContent = config.evalDesc || "กรุณาตอบแบบประเมินด้านล่างให้ครบถ้วน เพื่อรับประกาศนียบัตรทันที";
+
+    document.getElementById("dynamicEvalContainer").innerHTML = evalFields.map((ev, idx) => {
+      const reqMark = ev.required ? '<span class="required">*</span>' : "";
+      let inputHtml = "";
+
+      if (ev.type === "textarea") {
+        inputHtml = `<textarea id="evTxt_${idx}" rows="3" placeholder="พิมพ์ข้อเสนอแนะของคุณ..."></textarea>`;
+      } else if (ev.type === "checkbox") {
+        const opts = (ev.options || []).map((opt, oIdx) => `
+          <label class="radio-row" id="evChkRow_${idx}_${oIdx}">
+            <input type="checkbox" name="ev_${idx}" value="${escapeHTML(opt)}" onchange="this.closest('.radio-row').classList.toggle('checked', this.checked)" />
+            <span>${escapeHTML(opt)}</span>
+          </label>
+        `).join("");
+        const otherHtml = ev.allowOther ? `
+          <label class="radio-row" id="evChkRow_${idx}_other" style="flex-direction:column; align-items:stretch;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <input type="checkbox" name="ev_${idx}" value="__OTHER__" onchange="this.closest('.radio-row').classList.toggle('checked', this.checked)" />
+              <span>อื่นๆ:</span>
+            </div>
+            <input type="text" id="evOther_${idx}" class="other-input" placeholder="ระบุข้อความ..." oninput="selectEvalOther(${idx}, 'checkbox')" />
+          </label>
+        ` : "";
+        inputHtml = `<div class="radio-group">${opts}${otherHtml}</div>`;
+      } else {
+        const opts = (ev.options || []).map((opt, oIdx) => `
+          <label class="radio-row" id="evRadRow_${idx}_${oIdx}">
+            <input type="radio" name="ev_${idx}" value="${escapeHTML(opt)}" onchange="onEvalRadioChange(${idx}, ${oIdx}, false)" />
+            <span>${escapeHTML(opt)}</span>
+          </label>
+        `).join("");
+        const otherHtml = (ev.type === "radio" && ev.allowOther) ? `
+          <label class="radio-row" id="evRadRow_${idx}_other" style="flex-direction:column; align-items:stretch;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <input type="radio" name="ev_${idx}" value="__OTHER__" onchange="onEvalRadioChange(${idx}, -1, true)" />
+              <span>อื่นๆ:</span>
+            </div>
+            <input type="text" id="evOther_${idx}" class="other-input" placeholder="ระบุข้อความ..." oninput="selectEvalOther(${idx}, 'radio')" />
+          </label>
+        ` : "";
+        inputHtml = `<div class="radio-group">${opts}${otherHtml}</div>`;
+      }
+
+      return `
+        <div class="form-group" id="evWrap_${idx}">
+          <label>${escapeHTML(ev.label)} ${reqMark}</label>
+          <div style="margin-top:6px;">${inputHtml}</div>
+          <div class="error-msg" id="errEv_${idx}"></div>
+        </div>
+      `;
+    }).join("");
+
+    showView("viewEval");
+  }
+
+  function onEvalRadioChange(evIdx, optIdx, isOther) {
+    (evalFields[evIdx].options || []).forEach((_, i) => {
+      const el = document.getElementById(`evRadRow_${evIdx}_${i}`);
+      if (el) el.classList.toggle("checked", !isOther && i === optIdx);
+    });
+    const otherEl = document.getElementById(`evRadRow_${evIdx}_other`);
+    if (otherEl) {
+      otherEl.classList.toggle("checked", isOther);
+      if (isOther) document.getElementById(`evOther_${evIdx}`).focus();
+    }
+    document.getElementById(`errEv_${evIdx}`).classList.remove("show");
+  }
+
+  function selectEvalOther(evIdx, mode) {
+    const inp = document.querySelector(`input[name="ev_${evIdx}"][value="__OTHER__"]`);
+    if (inp) {
+      inp.checked = true;
+      if (mode === "radio") onEvalRadioChange(evIdx, -1, true);
+      else inp.closest(".radio-row").classList.add("checked");
+    }
+  }
+
+  document.getElementById("evalForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    let valid = true, firstErr = -1;
+    const evalData = {};
+
+    evalFields.forEach((ev, idx) => {
+      const errEl = document.getElementById(`errEv_${idx}`);
+      let val = "", errMsg = "";
+
+      if (ev.type === "textarea") {
+        val = document.getElementById(`evTxt_${idx}`).value.trim();
+        if (ev.required && !val) errMsg = "กรุณากรอกข้อความในข้อนี้";
+      } else if (ev.type === "checkbox") {
+        const chks = Array.from(document.querySelectorAll(`input[name="ev_${idx}"]:checked`));
+        const picked = [];
+        chks.forEach((c) => {
+          if (c.value === "__OTHER__") {
+            const ov = document.getElementById(`evOther_${idx}`).value.trim();
+            if (!ov) errMsg = "กรุณาระบุข้อความในช่อง อื่นๆ";
+            else picked.push(ov);
+          } else picked.push(c.value);
+        });
+        val = picked.join(", ");
+        if (!errMsg && ev.required && picked.length === 0) errMsg = "กรุณาเลือกอย่างน้อย 1 ตัวเลือก";
+      } else {
+        const rad = document.querySelector(`input[name="ev_${idx}"]:checked`);
+        if (rad) {
+          if (rad.value === "__OTHER__") {
+            val = document.getElementById(`evOther_${idx}`).value.trim();
+            if (!val) errMsg = "กรุณาระบุข้อความในช่อง อื่นๆ";
+          } else val = rad.value;
+        }
+        if (!errMsg && ev.required && !val) errMsg = "กรุณาเลือกระดับหรือคำตอบในข้อนี้";
+      }
+
+      if (errMsg) {
+        valid = false;
+        if (firstErr === -1) firstErr = idx;
+        errEl.textContent = errMsg;
+        errEl.classList.add("show");
+      } else {
+        errEl.classList.remove("show");
+      }
+      evalData[ev.label] = val || "-";
+    });
+
+    if (!valid) {
+      document.getElementById(`evWrap_${firstErr}`).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    setLoading(true, "กำลังบันทึกแบบประเมินและออกประกาศนียบัตร...");
+    try {
+      const res = await callBackend({
+        action: "submitEvaluation",
+        uniqueId: currentStudent.uniqueId,
+        fullName: currentStudent.fullName,
+        certId: latestExamRes.certId,
+        evalData
+      });
+      if (!res.ok) throw new Error(res.error || "บันทึกแบบประเมินไม่สำเร็จ");
+      await showFinalResultScreen();
+    } catch (err) {
+      alert("เกิดข้อผิดพลาด: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  async function showFinalResultScreen() {
+    const res = latestExamRes;
+    setLoading(true, "กำลังจัดเตรียมประกาศนียบัตร...");
+    try {
+      document.getElementById("scoreCircle").classList.toggle("fail", !res.passed);
+      document.getElementById("scoreText").textContent = `${res.score}/${res.total}`;
+      document.getElementById("percentText").textContent = `${res.percent}%`;
+
+      const certSec = document.getElementById("certificateSection");
+      if (res.passed) {
+        document.getElementById("resultHeading").textContent = "🎉 ยินดีด้วย! คุณได้รับประกาศนียบัตรแล้ว";
+        document.getElementById("resultSub").textContent = `${currentStudent.fullName} • รหัสใบรับรอง ${res.certId}`;
+        certSec.classList.remove("hidden");
+
+        latestCertDataUrl = await renderCertificateCanvas({
+          fullName: currentStudent.fullName,
+          uniqueId: currentStudent.uniqueId,
+          score: res.score,
+          total: res.total,
+          percent: res.percent,
+          certId: res.certId,
+          dateOverride: res.timestamp,
+          extraFields: currentStudent.extraFields
+        }, config, assets, certLayers, false);
+        document.getElementById("certImagePreview").src = latestCertDataUrl;
+      } else {
+        document.getElementById("resultHeading").textContent = "ยังไม่ผ่านเกณฑ์ที่กำหนด";
+        document.getElementById("resultSub").textContent = `คุณได้ ${res.percent}% (เกณฑ์ผ่าน ${config.passPercent}%)`;
+        certSec.classList.add("hidden");
+      }
+
+      renderAnswerReview(res.correctMap);
+      showView("viewResult");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function renderAnswerReview(correctMap) {
+    const revSection = document.getElementById("answerReviewSection");
+    const revList = document.getElementById("answerReviewList");
+    if (!correctMap || sessionQuestions.length === 0) { revSection.classList.add("hidden"); revList.innerHTML = ""; return; }
+
+    const labels = ["ก.", "ข.", "ค.", "ง."];
+    revList.innerHTML = sessionQuestions.map((sq, qIdx) => {
+      const pickedOrig = userAnswers[qIdx];
+      const correctOrig = Number(correctMap[sq.id]);
+      const isRight = pickedOrig === correctOrig;
+      const optsHtml = sq.opts.map((opt, dispIdx) => {
+        let cls = "", tag = "";
+        if (opt.origIdx === correctOrig && opt.origIdx === pickedOrig) { cls = "is-correct"; tag = "✅ คุณตอบถูก"; }
+        else if (opt.origIdx === correctOrig) { cls = "is-correct"; tag = "✓ เฉลย"; }
+        else if (opt.origIdx === pickedOrig) { cls = "is-wrong-pick"; tag = "✗ คำตอบของคุณ"; }
+        return `<div class="review-opt ${cls}"><span><strong>${labels[dispIdx]}</strong> ${escapeHTML(opt.text)}</span>${tag ? `<span class="review-tag">${tag}</span>` : ""}</div>`;
+      }).join("");
+      return `
+        <div class="card">
+          <div class="q-title">
+            <span class="q-num" style="background:${isRight ? '#dcfce7' : '#fee2e2'};color:${isRight ? '#15803d' : '#b91c1c'};">ข้อ ${qIdx + 1} ${isRight ? '✓' : '✗'}</span>
+            <span>${escapeHTML(sq.q)}</span>
+          </div>${optsHtml}
+        </div>
+      `;
+    }).join("");
+    revSection.classList.remove("hidden");
+  }
+
+  /* ================= MULTI-LAYER CERTIFICATE RENDERER (TRUE CENTER FIX) ================= */
+  function loadImgSafe(src) {
+    return new Promise((resolve) => {
+      if (!src) return resolve(null);
+      const img = new Image();
+      if (!src.startsWith("data:")) img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function resolveLayerVars(tpl, data, cfg, thaiDate) {
+    let out = String(tpl || "")
+      .replace(/\{name\}/g, (data.fullName || "").replace(/\s+/g, " ").trim())
+      .replace(/\{id\}/g, data.uniqueId || "")
+      .replace(/\{score\}/g, data.score)
+      .replace(/\{total\}/g, data.total)
+      .replace(/\{percent\}/g, data.percent)
+      .replace(/\{date\}/g, thaiDate)
+      .replace(/\{certId\}/g, data.certId || "")
+      .replace(/\{title\}/g, cfg.title || "")
+      .replace(/\{org\}/g, cfg.org || "");
+
+    const extra = data.extraFields || {};
+    Object.keys(extra).forEach((key) => {
+      out = out.split(`{${key}}`).join(extra[key] || "");
+    });
+    return out;
+  }
+
+  function segmentThaiWords(str) {
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      const seg = new Intl.Segmenter("th", { granularity: "word" });
+      return Array.from(seg.segment(str), (s) => s.segment);
+    }
+    return str.split(/(\s+)/);
+  }
+
+  function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, alignMode) {
+    const paragraphs = String(text).split(/\r?\n/);
+    const lines = [];
+    paragraphs.forEach((para) => {
+      const cleanPara = para.replace(/\s+/g, " ").trim();
+      const words = segmentThaiWords(cleanPara);
+      let line = "";
+      words.forEach((w) => {
+        const test = line + w;
+        if (ctx.measureText(test.trim()).width > maxWidth && line.trim().length > 0) {
+          lines.push(line.trim());
+          line = w.trimStart();
+        } else {
+          line = test;
+        }
+      });
+      if (line.trim() || lines.length === 0) lines.push(line.trim());
+    });
+
+    const totalH = (lines.length - 1) * lineHeight;
+    let currY = y - totalH / 2;
+    ctx.textAlign = alignMode || "center";
+    lines.forEach((ln) => {
+      const cleanLine = ln.trim();
+      ctx.fillText(cleanLine, x, currY);
+      currY += lineHeight;
+    });
+  }
+
+  async function renderCertificateCanvas(data, cfg, assetObj, layersList, showCenterGuide) {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+    const tplSrc = assetObj.certTemplateData || cfg.certTemplateUrl;
+    const tplImg = await loadImgSafe(tplSrc);
+    const logoImg = await loadImgSafe(assetObj.logoData || cfg.logoUrl);
+
+    const canvas = document.getElementById("certCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const W = 1400;
+    const H = tplImg ? Math.round(W * (tplImg.height / tplImg.width)) : 990;
+    canvas.width = W;
+    canvas.height = H;
+
+    const thaiDate = data.dateOverride
+      ? data.dateOverride.split(" ")[0]
+      : new Date().toLocaleDateString("th-TH", { year: "numeric", month: "long", day: "numeric" });
+
+    if (tplImg) {
+      ctx.drawImage(tplImg, 0, 0, W, H);
+    } else {
+      const primary = cfg.certPrimaryColor || "#1e3a8a";
+      const accent = cfg.certAccentColor || "#b45309";
+      const style = cfg.certStyle || "classic";
+
+      ctx.fillStyle = "#fffdf9";
+      ctx.fillRect(0, 0, W, H);
+
+      if (style === "modern") {
+        ctx.fillStyle = primary; ctx.fillRect(0, 0, 34, H);
+        ctx.fillStyle = accent; ctx.fillRect(34, 0, 10, H);
+        ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W - 240, 0); ctx.lineTo(W, 240); ctx.closePath(); ctx.fillStyle = primary; ctx.fill();
+        ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2; ctx.strokeRect(64, 30, W - 94, H - 60);
+      } else if (style === "ribbon") {
+        ctx.strokeStyle = primary; ctx.lineWidth = 10; ctx.strokeRect(36, 36, W - 72, H - 72);
+        ctx.fillStyle = primary; ctx.fillRect(36, 36, W - 72, 22);
+        ctx.fillStyle = accent; ctx.fillRect(36, 58, W - 72, 8);
+      } else {
+        ctx.strokeStyle = primary; ctx.lineWidth = 18; ctx.strokeRect(32, 32, W - 64, H - 64);
+        ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.strokeRect(56, 56, W - 112, H - 112);
+      }
+
+      ctx.textAlign = "center";
+      let offY = 0;
+      if (logoImg) {
+        const sc = Math.min(200 / logoImg.width, 95 / logoImg.height, 1);
+        ctx.drawImage(logoImg, (W - logoImg.width * sc) / 2, 72, logoImg.width * sc, logoImg.height * sc);
+        offY = 60;
+      }
+      ctx.fillStyle = primary; ctx.font = `700 34px ${DEFAULT_FONT}`;
+      ctx.fillText(cfg.org, W / 2, 130 + offY);
+
+      ctx.fillStyle = accent; ctx.font = `700 72px ${DEFAULT_FONT}`;
+      ctx.fillText("ประกาศนียบัตร", W / 2, 210 + offY);
+
+      ctx.fillStyle = "#334155"; ctx.font = `400 32px ${DEFAULT_FONT}`;
+      ctx.fillText("ขอมอบประกาศนียบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า", W / 2, 275 + offY);
+
+      const sigX = W - 360;
+      ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(sigX - 160, H - 165); ctx.lineTo(sigX + 160, H - 165); ctx.stroke();
+      ctx.fillStyle = "#0f172a"; ctx.font = `700 28px ${DEFAULT_FONT}`; ctx.fillText(`(${cfg.signerName})`, sigX, H - 125);
+      ctx.fillStyle = "#475569"; ctx.font = `400 24px ${DEFAULT_FONT}`; ctx.fillText(cfg.signerTitle, sigX, H - 92);
+    }
+
+    // เส้นเล็งกึ่งกลาง (เฉพาะตอนพรีวิวในโหมดแอดมิน)
+    if (showCenterGuide) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(220, 38, 38, 0.45)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 8]);
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 0);
+      ctx.lineTo(W / 2, H);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.textBaseline = "middle";
+    (layersList || []).forEach((layer) => {
+      const resolved = resolveLayerVars(layer.text, data, cfg, thaiDate);
+      if (!resolved.trim()) return;
+      const size = Number(layer.size) || 32;
+      const weight = layer.bold ? "700" : "400";
+      const italic = layer.italic ? "italic " : "";
+      const alignMode = layer.align || "center";
+      ctx.font = `${italic}${weight} ${size}px ${layer.font || DEFAULT_FONT}`;
+      ctx.fillStyle = layer.color || "#0f172a";
+
+      const xPct = layer.x !== undefined ? Number(layer.x) : 50;
+      const yPct = layer.y !== undefined ? Number(layer.y) : 50;
+      const px = W * (xPct / 100);
+      const py = H * (yPct / 100);
+      const maxW = W * ((Number(layer.maxWidth) || 85) / 100);
+      drawWrappedText(ctx, resolved, px, py, maxW, size * 1.25, alignMode);
+    });
+
+    ctx.textBaseline = "alphabetic";
+    return canvas.toDataURL("image/png");
+  }
+
+  function downloadCertificate() {
+    if (!latestCertDataUrl) return;
+    const link = document.createElement("a");
+    link.download = `Certificate_${currentStudent.fullName.replace(/\s+/g, "_")}.png`;
+    link.href = latestCertDataUrl;
+    link.click();
+  }
+
+  function resetToHome() {
+    renderDynamicForm();
+    document.getElementById("duplicateNoticeBox").classList.add("hidden");
+    showView("viewRegister");
+  }
+
+  /* ================= ADMIN PANEL & PROJECT SHEETS ================= */
+  async function openAdminGate() {
+    const pin = prompt("กรอกรหัสผ่านแอดมิน (ค่าเริ่มต้น: 1234)");
+    if (pin === null) return;
+
+    setLoading(true, "กำลังโหลดข้อมูลแอดมิน...");
+    try {
+      const res = await callBackend({ action: "adminLogin", pin });
+      if (!res || !res.ok) return alert((res && res.error) || "รหัสผ่านไม่ถูกต้อง");
+      adminPinSession = pin;
+      config = Object.assign({}, LOCAL_FALLBACK_CFG, res.config);
+      assets = Object.assign({ certTemplateData: "", infographicData: "", logoData: "" }, res.assets);
+      dirtyAssets = {};
+      questions = res.questions || [];
+      submissions = res.submissions || [];
+      evaluations = res.evaluations || [];
+      projectSheets = res.projectSheets || [""];
+      try { formFields = JSON.parse(config.formFieldsJson || "[]"); } catch (e) { formFields = LOCAL_FALLBACK_FIELDS; }
+      try {
+        const pe = JSON.parse(config.evalFieldsJson || "[]");
+        evalFields = pe.length ? pe : LOCAL_FALLBACK_EVAL;
+      } catch (e) { evalFields = LOCAL_FALLBACK_EVAL; }
+      try {
+        const pl = JSON.parse(config.certLayersJson || "[]");
+        certLayers = pl.length ? pl : LOCAL_FALLBACK_LAYERS;
+      } catch (e) { certLayers = LOCAL_FALLBACK_LAYERS; }
+
+      populateAdminInputs();
+      showView("viewAdmin");
+      await refreshLiveCertPreview();
+    } catch (err) {
+      alert("เชื่อมต่อไม่สำเร็จ: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function closeAdmin() {
+    syncLandingAndForm();
+    showView("viewRegister");
+  }
+
+  function switchAdminTab(tabName, btnEl) {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    btnEl.classList.add("active");
+    ["landing", "cert", "questions", "eval", "settings", "results"].forEach((t) => {
+      const id = "adminTab" + t.charAt(0).toUpperCase() + t.slice(1);
+      document.getElementById(id).classList.toggle("hidden", t !== tabName);
+    });
+    if (tabName === "cert") refreshLiveCertPreview();
+  }
+
+  function fillTodayPrefix() {
+    const now = new Date();
+    const dd = ("0" + now.getDate()).slice(-2);
+    const mm = ("0" + (now.getMonth() + 1)).slice(-2);
+    const yyyy = now.getFullYear() + 543;
+    const cur = document.getElementById("newProjectSheetInput").value.trim().replace(/^\d{2}-\d{2}-\d{4}_?/, "");
+    document.getElementById("newProjectSheetInput").value = `${dd}-${mm}-${yyyy}_${cur || "โครงการใหม่"}`;
+  }
+
+  function renderProjectSelectors() {
+    const active = config.activeProjectSheet || "";
+    const labelText = active ? `${active}_ผลสอบ  และ  ${active}_ประเมิน` : "Submissions / Evaluations (ค่าเริ่มต้น)";
+    document.getElementById("activeProjectLabel").textContent = labelText;
+    document.getElementById("resActiveSheetText").textContent = labelText;
+    document.getElementById("newProjectSheetInput").value = active;
+
+    const optsHtml = projectSheets.map((p) => {
+      const txt = p ? `📂 ${p} (${p}_ผลสอบ / _ประเมิน)` : "📂 ค่าเริ่มต้น (Submissions / Evaluations)";
+      return `<option value="${escapeHTML(p)}" ${p === active ? "selected" : ""}>${escapeHTML(txt)}</option>`;
+    }).join("");
+
+    document.getElementById("existingProjectSelect").innerHTML = optsHtml;
+    document.getElementById("resProjectSelect").innerHTML = optsHtml;
+    document.getElementById("switchProjectWrap").classList.toggle("hidden", projectSheets.length <= 1);
+  }
+
+  async function createAndUseProjectSheet() {
+    const name = document.getElementById("newProjectSheetInput").value.trim();
+    if (!name && !confirm("ไม่ได้พิมพ์ชื่อโครงการ ระบบจะตั้งชื่อตามวันที่ปัจจุบันให้ ต้องการดำเนินการต่อหรือไม่?")) return;
+
+    setLoading(true, "กำลังสร้างแท็บชีตใหม่ใน Google Sheets...");
+    try {
+      const res = await callBackend({ action: "adminCreateProjectSheet", pin: adminPinSession, projectName: name });
+      if (!res || !res.ok) throw new Error((res && res.error) || "สร้างชีตไม่สำเร็จ");
+      config.activeProjectSheet = res.activeProjectSheet;
+      submissions = res.submissions || [];
+      evaluations = res.evaluations || [];
+      projectSheets = res.projectSheets || [""];
+      populateAdminInputs();
+      alert(`สร้างและสลับไปใช้ชีต "${res.examSheetName}" และ "${res.evalSheetName}" เรียบร้อยแล้ว!`);
+    } catch (err) {
+      alert("สร้างชีตไม่สำเร็จ: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function switchProjectSheet(prefixVal) {
+    setLoading(true, "กำลังสลับชีตข้อมูลโครงการ...");
+    try {
+      const res = await callBackend({ action: "adminSwitchProjectSheet", pin: adminPinSession, projectName: prefixVal });
+      if (!res || !res.ok) throw new Error((res && res.error) || "สลับชีตไม่สำเร็จ");
+      config.activeProjectSheet = res.activeProjectSheet;
+      submissions = res.submissions || [];
+      evaluations = res.evaluations || [];
+      projectSheets = res.projectSheets || [""];
+      populateAdminInputs();
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function populateAdminInputs() {
+    document.getElementById("adminQCount").textContent = questions.length;
+    document.getElementById("adminSubCount").textContent = submissions.length;
+    document.getElementById("adminLayerCount").textContent = certLayers.length;
+    document.getElementById("adminEvalCount").textContent = evalFields.length;
+
+    renderProjectSelectors();
+
+    document.getElementById("cfgTitle").value = config.title;
+    document.getElementById("cfgOrg").value = config.org;
+    document.getElementById("cfgDesc").value = config.desc;
+    document.getElementById("cfgPageBgColor").value = config.pageBgColor || "#eef2ff";
+    document.getElementById("cfgHeaderColor").value = config.headerColor || "#4338ca";
+    document.getElementById("cfgEbookLabel").value = config.ebookLabel || "";
+    document.getElementById("cfgEbookUrl").value = config.ebookUrl || "";
+    document.getElementById("cfgInfographicUrl").value = config.infographicUrl || "";
+    document.getElementById("cfgLogoUrl").value = config.logoUrl || "";
+    updateAssetPreview("infographicData", assets.infographicData || config.infographicUrl);
+    updateAssetPreview("logoData", assets.logoData || config.logoUrl);
+    renderAdminFormFieldsList();
+    onFieldTypeChange();
+
+    document.getElementById("cfgCertTemplateUrl").value = config.certTemplateUrl || "";
+    document.getElementById("adminCertTplActions").classList.toggle("hidden", !assets.certTemplateData);
+    document.getElementById("cfgCertStyle").value = config.certStyle || "classic";
+    document.getElementById("cfgCertPrimary").value = config.certPrimaryColor || "#1e3a8a";
+    document.getElementById("cfgCertAccent").value = config.certAccentColor || "#b45309";
+    document.getElementById("cfgSignerName").value = config.signerName || "";
+    document.getElementById("cfgSignerTitle").value = config.signerTitle || "";
+    renderCertLayersEditor();
+
+    const labels = ["ก.", "ข.", "ค.", "ง."];
+    document.getElementById("adminQuestionsList").innerHTML = questions.map((item, idx) => `
+      <div class="admin-q-item">
+        <div><strong>ข้อ ${idx + 1}:</strong> ${escapeHTML(item.q)}</div>
+        <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">เฉลย: <strong>${labels[item.ans]} ${escapeHTML(item.opts[item.ans] || "")}</strong></div>
+        <div class="admin-q-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="editAdminQuestion(${idx})">✏️ แก้ไข</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteAdminQuestion(${idx})">🗑️ ลบ</button>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("cfgEvalEnabled").checked = String(config.evalEnabled) === "true";
+    document.getElementById("cfgEvalTitle").value = config.evalTitle || "";
+    document.getElementById("cfgEvalDesc").value = config.evalDesc || "";
+    renderAdminEvalList();
+    onEvalTypeChange();
+
+    document.getElementById("cfgQuizLimit").value = config.quizLimit !== undefined ? config.quizLimit : 20;
+    document.getElementById("cfgDuplicatePolicy").value = config.duplicatePolicy || "block_if_passed";
+    document.getElementById("cfgShowAnswerReview").checked = String(config.showAnswerReview) === "true";
+    document.getElementById("cfgShuffleQ").checked = String(config.shuffleQuestions) === "true";
+    document.getElementById("cfgShuffleOpts").checked = String(config.shuffleOptions) === "true";
+    document.getElementById("cfgPassPercent").value = config.passPercent;
+    document.getElementById("cfgAdminPin").value = config.adminPin;
+
+    document.getElementById("resSubLen").textContent = submissions.length;
+    document.getElementById("resEvalLen").textContent = evaluations.length;
+    document.getElementById("adminResultsList").innerHTML = submissions.length === 0
+      ? `<p style="color:var(--muted);">ยังไม่มีข้อมูลผลสอบในชีตนี้</p>`
+      : submissions.map((s) => `
+        <div class="submission-item">
+          <div><strong>${escapeHTML(s.fullName)}</strong> (รหัสนักศึกษา: ${escapeHTML(s.uniqueId)})</div>
+          <div style="color:var(--muted); font-size:0.82rem;">
+            ${s.score}/${s.total} (${s.percent}%) • ${s.passed ? "✅ ผ่าน" : "❌ ไม่ผ่าน"} • ${escapeHTML(s.certId)} • ${escapeHTML(s.timestamp)}
+          </div>
+          ${s.extraSummary ? `<div style="color:#475569;font-size:0.8rem;margin-top:2px;">${escapeHTML(s.extraSummary)}</div>` : ""}
+        </div>
+      `).join("");
+
+    document.getElementById("adminEvalsList").innerHTML = evaluations.length === 0
+      ? `<p style="color:var(--muted);">ยังไม่มีข้อมูลผลประเมินในชีตนี้</p>`
+      : evaluations.map((ev) => `
+        <div class="submission-item">
+          <div><strong>${escapeHTML(ev.fullName)}</strong> (รหัส ${escapeHTML(ev.uniqueId)}) • ${escapeHTML(ev.timestamp)}</div>
+          <div style="color:#475569; font-size:0.8rem; margin-top:2px;">${escapeHTML(ev.evalSummary)}</div>
+        </div>
+      `).join("");
+  }
+
+  /* ===== Evaluation Builder ===== */
+  function onEvalTypeChange() {
+    const t = document.getElementById("evType").value;
+    document.getElementById("evOptionsWrap").classList.toggle("hidden", t === "textarea");
+  }
+
+  function renderAdminEvalList() {
+    document.getElementById("adminEvalCount").textContent = evalFields.length;
+    const typeNames = { rating5: "ระดับคะแนน 5 ระดับ", radio: "เลือก 1 ข้อ", checkbox: "เลือกหลายข้อ", textarea: "ข้อเสนอแนะ" };
+
+    document.getElementById("adminEvalList").innerHTML = evalFields.map((ev, idx) => `
+      <div class="admin-q-item">
+        <div><strong>${idx + 1}. ${escapeHTML(ev.label)}</strong> ${ev.required ? '<span style="color:#b91c1c">*</span>' : ''}</div>
+        <div style="font-size:0.82rem; color:var(--muted);">
+          รูปแบบ: ${typeNames[ev.type] || ev.type}
+          ${(ev.options && ev.options.length) ? ` (${ev.options.length} ตัวเลือก${ev.allowOther ? " + อื่นๆ" : ""})` : ""}
+        </div>
+        <div class="admin-q-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="moveEvalField(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>⬆️</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="moveEvalField(${idx}, 1)" ${idx === evalFields.length - 1 ? "disabled" : ""}>⬇️</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="editEvalField(${idx})">✏️ แก้ไข</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteEvalField(${idx})">🗑️ ลบ</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function saveEvalFieldItem() {
+    const label = document.getElementById("evLabel").value.trim();
+    if (!label) return alert("กรุณากรอกหัวข้อคำถามประเมิน");
+    const type = document.getElementById("evType").value;
+    const options = document.getElementById("evOptions").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    if (type !== "textarea" && options.length === 0) return alert("กรุณาใส่ตัวเลือกอย่างน้อย 1 ข้อ");
+
+    const editIdx = Number(document.getElementById("editEvalIndex").value);
+    const obj = {
+      id: editIdx >= 0 ? evalFields[editIdx].id : `ev_${Date.now()}`,
+      label, type,
+      required: document.getElementById("evRequired").checked,
+      allowOther: (type === "radio" || type === "checkbox") ? document.getElementById("evAllowOther").checked : false,
+      options: type === "textarea" ? [] : options
+    };
+    if (editIdx >= 0) evalFields[editIdx] = obj;
+    else evalFields.push(obj);
+    cancelEvalEdit();
+    renderAdminEvalList();
+  }
+
+  function editEvalField(idx) {
+    const ev = evalFields[idx];
+    document.getElementById("editEvalIndex").value = idx;
+    document.getElementById("evalFormTitle").textContent = `✏️ แก้ไขหัวข้อประเมินที่ ${idx + 1}`;
+    document.getElementById("evLabel").value = ev.label;
+    document.getElementById("evType").value = ev.type;
+    document.getElementById("evRequired").checked = !!ev.required;
+    document.getElementById("evAllowOther").checked = !!ev.allowOther;
+    document.getElementById("evOptions").value = (ev.options || []).join("\n");
+    onEvalTypeChange();
+    document.getElementById("btnCancelEvalEdit").classList.remove("hidden");
+  }
+
+  function cancelEvalEdit() {
+    document.getElementById("editEvalIndex").value = -1;
+    document.getElementById("evalFormTitle").textContent = "+ เพิ่มหัวข้อแบบประเมินใหม่";
+    document.getElementById("evLabel").value = "";
+    document.getElementById("evType").value = "rating5";
+    document.getElementById("evRequired").checked = true;
+    document.getElementById("evAllowOther").checked = false;
+    document.getElementById("evOptions").value = "มากที่สุด (5)\nมาก (4)\nปานกลาง (3)\nน้อย (2)\nน้อยที่สุด (1)";
+    onEvalTypeChange();
+    document.getElementById("btnCancelEvalEdit").classList.add("hidden");
+  }
+
+  function moveEvalField(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= evalFields.length) return;
+    [evalFields[idx], evalFields[target]] = [evalFields[target], evalFields[idx]];
+    renderAdminEvalList();
+  }
+
+  function deleteEvalField(idx) {
+    if (!confirm(`ลบหัวข้อประเมิน "${evalFields[idx].label}" ใช่หรือไม่?`)) return;
+    evalFields.splice(idx, 1);
+    renderAdminEvalList();
+  }
+
+  /* ===== Multi-line Certificate Layers Editor ===== */
+  function getAvailableVarChips() {
+    const base = [
+      { label: "ชื่อ-สกุล", token: "{name}" },
+      { label: "รหัส นศ.", token: "{id}" },
+      { label: "คะแนน", token: "{score}/{total}" },
+      { label: "เปอร์เซ็นต์", token: "{percent}%" },
+      { label: "วันที่", token: "{date}" },
+      { label: "เลขที่ใบประกาศ", token: "{certId}" },
+      { label: "ชื่อกิจกรรม", token: "{title}" }
+    ];
+    formFields.forEach((f) => {
+      if (f.role !== "prefix" && f.role !== "cert_name" && f.role !== "unique_id") {
+        base.push({ label: f.label, token: `{${f.label}}` });
+      }
+    });
+    return base;
+  }
+
+  function renderCertLayersEditor() {
+    document.getElementById("adminLayerCount").textContent = certLayers.length;
+    const chips = getAvailableVarChips();
+
+    document.getElementById("adminCertLayersList").innerHTML = certLayers.map((l, idx) => {
+      const isOpen = idx === openLayerIdx;
+      const chipHtml = chips.map((c) =>
+        `<button type="button" class="btn-chip" onclick="insertLayerVar(${idx}, '${escapeHTML(c.token)}')">+ ${escapeHTML(c.label)}</button>`
+      ).join("");
+
+      return `
+        <div class="layer-card ${isOpen ? 'is-open' : ''}">
+          <div class="layer-header" onclick="toggleLayerOpen(${idx})">
+            <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              <strong>บรรทัดที่ ${idx + 1}:</strong>
+              <span style="color:var(--muted); font-size:0.86rem;">${escapeHTML(l.text || "(ว่าง)")}</span>
+            </div>
+            <div style="display:flex; gap:4px; flex-shrink:0;" onclick="event.stopPropagation()">
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveCertLayer(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>⬆️</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveCertLayer(${idx}, 1)" ${idx === certLayers.length - 1 ? 'disabled' : ''}>⬇️</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteCertLayer(${idx})">🗑️</button>
+            </div>
+          </div>
+
+          <div class="layer-body ${isOpen ? '' : 'hidden'}">
+            <div class="form-group">
+              <label>ข้อความบรรทัดนี้ (กดปุ่มตัวแปรเพื่อแทรกอัตโนมัติ)</label>
+              <textarea id="layerText_${idx}" rows="2" oninput="updateLayerProp(${idx}, 'text', this.value)">${escapeHTML(l.text)}</textarea>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">${chipHtml}</div>
+            </div>
+
+            <div class="two-col form-group">
+              <div>
+                <label>ฟอนต์</label>
+                <select onchange="updateLayerProp(${idx}, 'font', this.value)">
+                  <option value='"TH SarabunPSK", "TH Sarabun New", "Sarabun", sans-serif' ${l.font.includes('Sarabun') ? 'selected' : ''}>TH SarabunPSK / Sarabun</option>
+                  <option value='"Prompt", sans-serif' ${l.font.includes('Prompt') ? 'selected' : ''}>Prompt</option>
+                  <option value='"Kanit", sans-serif' ${l.font.includes('Kanit') ? 'selected' : ''}>Kanit</option>
+                </select>
+              </div>
+              <div>
+                <label>การจัดวาง</label>
+                <select onchange="updateLayerProp(${idx}, 'align', this.value)">
+                  <option value="center" ${l.align === 'center' ? 'selected' : ''}>กึ่งกลาง</option>
+                  <option value="left" ${l.align === 'left' ? 'selected' : ''}>ชิดซ้าย</option>
+                  <option value="right" ${l.align === 'right' ? 'selected' : ''}>ชิดขวา</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="three-col form-group">
+              <div><label>สีตัวอักษร</label><input type="color" value="${l.color || '#0f172a'}" oninput="updateLayerProp(${idx}, 'color', this.value)" /></div>
+              <div class="toggle-row" style="margin:24px 0 0; padding:6px 10px;"><span style="font-size:0.84rem;">ตัวหนา</span><input type="checkbox" ${l.bold ? 'checked' : ''} onchange="updateLayerProp(${idx}, 'bold', this.checked)" /></div>
+              <div class="toggle-row" style="margin:24px 0 0; padding:6px 10px;"><span style="font-size:0.84rem;">ตัวเอียง</span><input type="checkbox" ${l.italic ? 'checked' : ''} onchange="updateLayerProp(${idx}, 'italic', this.checked)" /></div>
+            </div>
+
+            <div class="slider-label"><span>ขนาดตัวอักษร</span><span id="lblSize_${idx}">${l.size} px</span></div>
+            <input type="range" min="14" max="120" value="${l.size}" oninput="updateLayerProp(${idx}, 'size', Number(this.value)); document.getElementById('lblSize_${idx}').textContent=this.value+' px'" />
+
+            <div class="slider-label">
+              <span>ตำแหน่งซ้าย-ขวา (X)</span>
+              <span>
+                <button type="button" class="btn-chip" onclick="centerLayerX(${idx})">🎯 กึ่งกลางเป๊ะ 50%</button>
+                <span id="lblX_${idx}" style="margin-left:6px;">${l.x}%</span>
+              </span>
+            </div>
+            <input type="range" id="rngX_${idx}" min="5" max="95" value="${l.x}" oninput="updateLayerProp(${idx}, 'x', Number(this.value)); document.getElementById('lblX_${idx}').textContent=this.value+'%'" />
+
+            <div class="slider-label"><span>ตำแหน่งบน-ล่าง (Y)</span><span id="lblY_${idx}">${l.y}%</span></div>
+            <input type="range" min="5" max="96" value="${l.y}" oninput="updateLayerProp(${idx}, 'y', Number(this.value)); document.getElementById('lblY_${idx}').textContent=this.value+'%'" />
+
+            <div class="slider-label"><span>ความกว้างสูงสุดก่อนตัดบรรทัด</span><span id="lblW_${idx}">${l.maxWidth || 85}%</span></div>
+            <input type="range" min="20" max="96" value="${l.maxWidth || 85}" oninput="updateLayerProp(${idx}, 'maxWidth', Number(this.value)); document.getElementById('lblW_${idx}').textContent=this.value+'%'" />
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function centerLayerX(idx) {
+    certLayers[idx].x = 50;
+    certLayers[idx].align = "center";
+    renderCertLayersEditor();
+    refreshLiveCertPreview();
+  }
+
+  function toggleLayerOpen(idx) { openLayerIdx = openLayerIdx === idx ? -1 : idx; renderCertLayersEditor(); }
+  function updateLayerProp(idx, key, val) { certLayers[idx][key] = val; refreshLiveCertPreview(); }
+
+  function insertLayerVar(idx, token) {
+    const ta = document.getElementById(`layerText_${idx}`);
+    if (!ta) return;
+    const start = ta.selectionStart || ta.value.length;
+    const end = ta.selectionEnd || ta.value.length;
+    const updated = ta.value.slice(0, start) + token + ta.value.slice(end);
+    ta.value = updated;
+    certLayers[idx].text = updated;
+    ta.focus();
+    refreshLiveCertPreview();
+  }
+
+  function addCertLayer() {
+    certLayers.push({
+      id: `l_${Date.now()}`, text: "ข้อความบรรทัดใหม่", font: DEFAULT_FONT,
+      size: 30, color: "#0f172a", bold: false, italic: false, align: "center", x: 50, y: 72, maxWidth: 85
+    });
+    openLayerIdx = certLayers.length - 1;
+    renderCertLayersEditor();
+    refreshLiveCertPreview();
+  }
+
+  function moveCertLayer(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= certLayers.length) return;
+    [certLayers[idx], certLayers[target]] = [certLayers[target], certLayers[idx]];
+    openLayerIdx = target;
+    renderCertLayersEditor();
+    refreshLiveCertPreview();
+  }
+
+  function deleteCertLayer(idx) {
+    if (!confirm(`ลบบรรทัดที่ ${idx + 1} ใช่หรือไม่?`)) return;
+    certLayers.splice(idx, 1);
+    openLayerIdx = Math.min(openLayerIdx, certLayers.length - 1);
+    renderCertLayersEditor();
+    refreshLiveCertPreview();
+  }
+
+  /* ===== Q(...) CODE PARSER ===== */
+  function parseQCode(input) {
+    const results = [];
+    let i = 0;
+    const len = input.length;
+
+    function skipWS() {
+      while (i < len) {
+        if (/\s|,|;/.test(input[i])) { i++; continue; }
+        if (input[i] === "/" && input[i + 1] === "/") { while (i < len && input[i] !== "\n") i++; continue; }
+        if (input[i] === "/" && input[i + 1] === "*") { i += 2; while (i < len && !(input[i] === "*" && input[i + 1] === "/")) i++; i += 2; continue; }
+        break;
+      }
+    }
+
+    function readString(quote) {
+      i++;
+      let out = "";
+      while (i < len) {
+        const ch = input[i];
+        if (ch === "\\" && i + 1 < len) {
+          const nxt = input[i + 1];
+          out += nxt === "n" ? "\n" : nxt === "t" ? "\t" : nxt;
+          i += 2;
+          continue;
+        }
+        if (ch === quote) { i++; return out; }
+        out += ch;
+        i++;
+      }
+      return out;
+    }
+
+    while (i < len) {
+      skipWS();
+      if (i >= len) break;
+      if (input[i] === "'" || input[i] === '"' || input[i] === "`") { readString(input[i]); continue; }
+      if (input[i] === "q" && (i === 0 || !/[a-zA-Z0-9_$]/.test(input[i - 1]))) {
+        let j = i + 1;
+        while (j < len && /\s/.test(input[j])) j++;
+        if (input[j] === "(") {
+          i = j + 1;
+          const args = [];
+          while (i < len) {
+            skipWS();
+            if (i >= len) break;
+            if (input[i] === ")") { i++; break; }
+            const ch = input[i];
+            if (ch === "'" || ch === '"' || ch === "`") args.push(readString(ch));
+            else {
+              let tok = "";
+              while (i < len && input[i] !== "," && input[i] !== ")") tok += input[i++];
+              args.push(tok.trim());
+            }
+          }
+          if (args.length >= 6) {
+            const ansNum = Number(args[5]);
+            if (!isNaN(ansNum) && ansNum >= 0 && ansNum <= 3) {
+              results.push({ q: String(args[0]), opts: [String(args[1]), String(args[2]), String(args[3]), String(args[4])], ans: ansNum });
+            }
+          }
+          continue;
+        }
+      }
+      i++;
+    }
+    return results;
+  }
+
+  function inspectQCode() {
+    const raw = document.getElementById("qCodeInput").value.trim();
+    const wrap = document.getElementById("qCodePreviewWrap");
+    if (!raw) return alert("กรุณาวางโค้ด q(...) ก่อนกดตรวจสอบ");
+
+    let parsed = parseQCode(raw);
+    if (parsed.length === 0) {
+      wrap.classList.add("hidden");
+      return alert("ไม่พบรูปแบบ q('คำถาม', 'ก', 'ข', 'ค', 'ง', 0) ที่ถูกต้อง");
+    }
+
+    if (document.getElementById("qCodeStripPrefix").checked) {
+      parsed = parsed.map((item) => ({
+        q: item.q.replace(/^ข้อ(?:ที่)?\s*\d+\s*[:.)\-]?\s*/i, "").trim() || item.q,
+        opts: item.opts, ans: item.ans
+      }));
+    }
+
+    pendingParsedQCode = parsed.map((item, idx) => ({
+      id: `q_${Date.now()}_${idx}`, q: item.q, opts: item.opts, ans: item.ans
+    }));
+
+    const labels = ["ก", "ข", "ค", "ง"];
+    document.getElementById("qCodePreviewSummary").textContent = `✅ ตรวจพบข้อสอบถูกต้องทั้งหมด ${pendingParsedQCode.length} ข้อ`;
+    document.getElementById("qCodePreviewList").innerHTML = pendingParsedQCode.map((item, idx) => `
+      <div style="padding:6px 0; border-bottom:1px solid #e2e8f0;">
+        <strong>${idx + 1}. ${escapeHTML(item.q)}</strong><br>
+        <span style="color:#475569;">เฉลย: ${labels[item.ans]}. ${escapeHTML(item.opts[item.ans])}</span>
+      </div>
+    `).join("");
+    wrap.classList.remove("hidden");
+  }
+
+  async function confirmImportQCode() {
+    if (pendingParsedQCode.length === 0) return;
+    const mode = document.getElementById("qCodeImportMode").value;
+    const next = mode === "replace" ? pendingParsedQCode : questions.concat(pendingParsedQCode);
+    await persistQuestionsToDB(next);
+    document.getElementById("qCodeInput").value = "";
+    document.getElementById("qCodePreviewWrap").classList.add("hidden");
+    pendingParsedQCode = [];
+    alert(`บันทึกข้อสอบเรียบร้อย (รวมทั้งหมด ${next.length} ข้อ)`);
+  }
+
+  /* ===== Form Builder Methods ===== */
+  function onFieldTypeChange() {
+    const t = document.getElementById("fldType").value;
+    document.getElementById("fldOptionsWrap").classList.toggle("hidden", t !== "radio" && t !== "dropdown");
+  }
+
+  function renderAdminFormFieldsList() {
+    const typeNames = { radio: "ปุ่มเลือกกลม", dropdown: "Dropdown", text: "ข้อความ", name_letters: "ชื่อ (ตัวอักษร)", student_id: "รหัสนักศึกษา 10 หลัก", email: "อีเมล" };
+    const roleNames = { none: "", prefix: " • [คำนำหน้า]", cert_name: " • [ชื่อบนเกียรติบัตร]", unique_id: " • [ตรวจสอบซ้ำ]" };
+
+    document.getElementById("adminFieldsList").innerHTML = formFields.map((fld, idx) => `
+      <div class="admin-q-item">
+        <div><strong>${idx + 1}. ${escapeHTML(fld.label)}</strong> ${fld.required ? '<span style="color:#b91c1c">*</span>' : ''}</div>
+        <div style="font-size:0.82rem; color:var(--muted);">
+          รูปแบบ: ${typeNames[fld.type] || fld.type}${roleNames[fld.role] || ""}
+          ${(fld.options && fld.options.length) ? ` (${fld.options.length} ตัวเลือก${fld.allowOther ? " + อื่นๆ" : ""})` : ""}
+        </div>
+        <div class="admin-q-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="moveFormField(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>⬆️</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="moveFormField(${idx}, 1)" ${idx === formFields.length - 1 ? "disabled" : ""}>⬇️</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="editFormField(${idx})">✏️ แก้ไข</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteFormField(${idx})">🗑️ ลบ</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function saveFormFieldItem() {
+    const label = document.getElementById("fldLabel").value.trim();
+    if (!label) return alert("กรุณากรอกชื่อหัวข้อ");
+    const type = document.getElementById("fldType").value;
+    const options = document.getElementById("fldOptions").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    if ((type === "radio" || type === "dropdown") && options.length === 0) return alert("กรุณาใส่รายการตัวเลือกอย่างน้อย 1 ข้อ");
+
+    const editIdx = Number(document.getElementById("editFieldIndex").value);
+    const obj = {
+      id: editIdx >= 0 ? formFields[editIdx].id : `f_${Date.now()}`,
+      label, hint: document.getElementById("fldHint").value.trim(), type,
+      role: document.getElementById("fldRole").value,
+      required: document.getElementById("fldRequired").checked,
+      allowOther: type === "radio" ? document.getElementById("fldAllowOther").checked : false,
+      options
+    };
+    if (editIdx >= 0) formFields[editIdx] = obj;
+    else formFields.push(obj);
+    cancelFieldEdit();
+    renderAdminFormFieldsList();
+  }
+
+  function editFormField(idx) {
+    const f = formFields[idx];
+    document.getElementById("editFieldIndex").value = idx;
+    document.getElementById("fieldFormTitle").textContent = `✏️ แก้ไขช่องที่ ${idx + 1}`;
+    document.getElementById("fldLabel").value = f.label;
+    document.getElementById("fldHint").value = f.hint || "";
+    document.getElementById("fldType").value = f.type;
+    document.getElementById("fldRole").value = f.role || "none";
+    document.getElementById("fldRequired").checked = !!f.required;
+    document.getElementById("fldAllowOther").checked = !!f.allowOther;
+    document.getElementById("fldOptions").value = (f.options || []).join("\n");
+    onFieldTypeChange();
+    document.getElementById("btnCancelFieldEdit").classList.remove("hidden");
+  }
+
+  function cancelFieldEdit() {
+    document.getElementById("editFieldIndex").value = -1;
+    document.getElementById("fieldFormTitle").textContent = "+ เพิ่มช่องกรอก / ปุ่มตัวเลือกใหม่";
+    document.getElementById("fldLabel").value = "";
+    document.getElementById("fldHint").value = "";
+    document.getElementById("fldType").value = "radio";
+    document.getElementById("fldRole").value = "none";
+    document.getElementById("fldRequired").checked = true;
+    document.getElementById("fldAllowOther").checked = false;
+    document.getElementById("fldOptions").value = "";
+    onFieldTypeChange();
+    document.getElementById("btnCancelFieldEdit").classList.add("hidden");
+  }
+
+  function moveFormField(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= formFields.length) return;
+    [formFields[idx], formFields[target]] = [formFields[target], formFields[idx]];
+    renderAdminFormFieldsList();
+  }
+
+  function deleteFormField(idx) {
+    if (!confirm(`ลบช่อง "${formFields[idx].label}" ใช่หรือไม่?`)) return;
+    formFields.splice(idx, 1);
+    renderAdminFormFieldsList();
+  }
+
+  /* ===== Assets Upload & Save Config ===== */
+  function handleAssetUpload(event, assetKey, maxW, quality, preferPng) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(maxW / img.width, 1);
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+
+        let dataUrl = preferPng ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", quality);
+        if (preferPng && dataUrl.length > 42000) dataUrl = c.toDataURL("image/jpeg", 0.85);
+
+        assets[assetKey] = dataUrl;
+        dirtyAssets[assetKey] = dataUrl;
+        updateAssetPreview(assetKey, dataUrl);
+        if (assetKey === "certTemplateData") {
+          document.getElementById("adminCertTplActions").classList.remove("hidden");
+          refreshLiveCertPreview();
+        }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function updateAssetPreview(assetKey, src) {
+    if (assetKey === "infographicData") {
+      const w = document.getElementById("adminInfoPreviewWrap");
+      w.classList.toggle("hidden", !src);
+      if (src) document.getElementById("adminInfoPreview").src = src;
+    } else if (assetKey === "logoData") {
+      const w = document.getElementById("adminLogoPreviewWrap");
+      w.classList.toggle("hidden", !src);
+      if (src) document.getElementById("adminLogoPreview").src = src;
+    }
+  }
+
+  function clearAsset(assetKey) {
+    assets[assetKey] = "";
+    dirtyAssets[assetKey] = "";
+    if (assetKey === "certTemplateData") {
+      document.getElementById("certTplFileInput").value = "";
+      document.getElementById("cfgCertTemplateUrl").value = "";
+      document.getElementById("adminCertTplActions").classList.add("hidden");
+      refreshLiveCertPreview();
+    } else if (assetKey === "infographicData") {
+      document.getElementById("infographicFileInput").value = "";
+      document.getElementById("cfgInfographicUrl").value = "";
+      updateAssetPreview("infographicData", "");
+    } else if (assetKey === "logoData") {
+      document.getElementById("logoFileInput").value = "";
+      document.getElementById("cfgLogoUrl").value = "";
+      updateAssetPreview("logoData", "");
+    }
+  }
+
+  function collectAdminConfigFromUI() {
+    return {
+      activeProjectSheet: config.activeProjectSheet || "",
+      title: document.getElementById("cfgTitle").value.trim() || config.title,
+      org: document.getElementById("cfgOrg").value.trim() || config.org,
+      desc: document.getElementById("cfgDesc").value,
+      pageBgColor: document.getElementById("cfgPageBgColor").value,
+      headerColor: document.getElementById("cfgHeaderColor").value,
+      ebookLabel: document.getElementById("cfgEbookLabel").value.trim(),
+      ebookUrl: document.getElementById("cfgEbookUrl").value.trim(),
+      infographicUrl: document.getElementById("cfgInfographicUrl").value.trim(),
+      logoUrl: document.getElementById("cfgLogoUrl").value.trim(),
+      certTemplateUrl: document.getElementById("cfgCertTemplateUrl").value.trim(),
+      formFieldsJson: JSON.stringify(formFields),
+      evalFieldsJson: JSON.stringify(evalFields),
+      certLayersJson: JSON.stringify(certLayers),
+      evalEnabled: String(document.getElementById("cfgEvalEnabled").checked),
+      evalTitle: document.getElementById("cfgEvalTitle").value.trim() || config.evalTitle,
+      evalDesc: document.getElementById("cfgEvalDesc").value.trim(),
+      certStyle: document.getElementById("cfgCertStyle").value,
+      certPrimaryColor: document.getElementById("cfgCertPrimary").value,
+      certAccentColor: document.getElementById("cfgCertAccent").value,
+      signerName: document.getElementById("cfgSignerName").value.trim(),
+      signerTitle: document.getElementById("cfgSignerTitle").value.trim(),
+      quizLimit: String(Math.max(0, Number(document.getElementById("cfgQuizLimit").value) || 0)),
+      duplicatePolicy: document.getElementById("cfgDuplicatePolicy").value,
+      showAnswerReview: String(document.getElementById("cfgShowAnswerReview").checked),
+      shuffleQuestions: String(document.getElementById("cfgShuffleQ").checked),
+      shuffleOptions: String(document.getElementById("cfgShuffleOpts").checked),
+      passPercent: String(Math.min(100, Math.max(0, Number(document.getElementById("cfgPassPercent").value) || 0))),
+      adminPin: document.getElementById("cfgAdminPin").value.trim() || "1234"
+    };
+  }
+
+  async function refreshLiveCertPreview() {
+    const tempCfg = collectAdminConfigFromUI();
+    const sampleExtra = {};
+    formFields.forEach((f) => {
+      if (f.role !== "prefix" && f.role !== "cert_name") {
+        sampleExtra[f.label] = (f.options && f.options[0]) ? f.options[0] : "ตัวอย่างข้อมูล";
+      }
+    });
+    const sampleName = document.getElementById("previewSampleName").value.trim() || "นางสาวมะลิ";
+    const showGuide = document.getElementById("chkPreviewCenterGuide").checked;
+
+    const url = await renderCertificateCanvas({
+      fullName: sampleName,
+      uniqueId: "6812345678",
+      score: 18,
+      total: 20,
+      percent: 90,
+      certId: "CERT-2569-PREVIEW",
+      extraFields: sampleExtra
+    }, tempCfg, assets, certLayers, showGuide);
+    document.getElementById("adminCertPreviewImg").src = url;
+  }
+
+  async function saveAllSettings() {
+    const newCfg = collectAdminConfigFromUI();
+    setLoading(true, "กำลังบันทึกลง Google Sheets (ทุกเครื่องจะเห็นข้อมูลตรงกัน)...");
+    try {
+      const res = await callBackend({
+        action: "adminSaveConfig",
+        pin: adminPinSession,
+        config: newCfg,
+        assetUpdates: dirtyAssets
+      });
+      if (!res || !res.ok) throw new Error((res && res.error) || "บันทึกไม่สำเร็จ");
+      config = res.config;
+      if (res.assets) assets = res.assets;
+      if (res.projectSheets) projectSheets = res.projectSheets;
+      dirtyAssets = {};
+      adminPinSession = config.adminPin;
+      syncLandingAndForm();
+      renderProjectSelectors();
+      alert("บันทึกเรียบร้อยแล้ว! ข้อมูลและการออกแบบจะแสดงเหมือนกันทุกเครื่อง");
+    } catch (err) {
+      alert("บันทึกไม่สำเร็จ: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  /* ===== Questions CRUD & CSV Exports ===== */
+  async function persistQuestionsToDB(nextQuestions) {
+    setLoading(true, "กำลังบันทึกชุดข้อสอบ...");
+    try {
+      const res = await callBackend({ action: "adminSaveQuestions", pin: adminPinSession, questions: nextQuestions });
+      if (!res || !res.ok) throw new Error((res && res.error) || "บันทึกคำถามไม่สำเร็จ");
+      questions = res.questions;
+      populateAdminInputs();
+    } catch (err) {
+      alert("บันทึกคำถามไม่สำเร็จ: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function saveAdminQuestion() {
+    const qText = document.getElementById("newQText").value.trim();
+    const opts = [0, 1, 2, 3].map((i) => document.getElementById(`opt${i}`).value.trim());
+    const ans = Number(document.getElementById("newQAnswer").value);
+    const editIdx = Number(document.getElementById("editQuestionIndex").value);
+    if (!qText || opts.some((o) => !o)) return alert("กรุณากรอกโจทย์และตัวเลือกให้ครบ 4 ข้อ");
+
+    const next = questions.slice();
+    if (editIdx >= 0) next[editIdx] = { id: next[editIdx].id, q: qText, opts, ans };
+    else next.push({ id: `q_${Date.now()}`, q: qText, opts, ans });
+    cancelEditQuestion();
+    await persistQuestionsToDB(next);
+  }
+
+  function editAdminQuestion(idx) {
+    const item = questions[idx];
+    document.getElementById("editQuestionIndex").value = idx;
+    document.getElementById("qFormTitle").textContent = `✏️ แก้ไขข้อที่ ${idx + 1}`;
+    document.getElementById("newQText").value = item.q;
+    item.opts.forEach((o, i) => { document.getElementById(`opt${i}`).value = o; });
+    document.getElementById("newQAnswer").value = item.ans;
+    document.getElementById("btnCancelEditQ").classList.remove("hidden");
+    document.getElementById("qFormTitle").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function cancelEditQuestion() {
+    document.getElementById("editQuestionIndex").value = -1;
+    document.getElementById("qFormTitle").textContent = "+ เพิ่มข้อสอบรายข้อ";
+    document.getElementById("newQText").value = "";
+    [0, 1, 2, 3].forEach((i) => { document.getElementById(`opt${i}`).value = ""; });
+    document.getElementById("newQAnswer").value = "0";
+    document.getElementById("btnCancelEditQ").classList.add("hidden");
+  }
+
+  async function deleteAdminQuestion(idx) {
+    if (!confirm(`ต้องการลบข้อที่ ${idx + 1} ใช่หรือไม่?`)) return;
+    const next = questions.slice();
+    next.splice(idx, 1);
+    await persistQuestionsToDB(next);
+  }
+
+  function exportResultsCSV() {
+    if (submissions.length === 0) return alert("ยังไม่มีข้อมูลผลสอบ");
+    const extraKeys = [];
+    submissions.forEach((s) => {
+      if (s.extraFields) Object.keys(s.extraFields).forEach((k) => { if (!extraKeys.includes(k)) extraKeys.push(k); });
+    });
+    const header = ["วันเวลา", "รหัสนักศึกษา", "ชื่อ-นามสกุล", "คะแนน", "เต็ม", "เปอร์เซ็นต์", "ผลสอบ", "รหัสเกียรติบัตร", ...extraKeys];
+    const rows = submissions.map((s) => [
+      `"${s.timestamp}"`, `="${s.uniqueId}"`, `"${s.fullName.replace(/"/g, '""')}"`,
+      s.score, s.total, `${s.percent}%`, s.passed ? "ผ่าน" : "ไม่ผ่าน", s.certId,
+      ...extraKeys.map((k) => `"${String((s.extraFields && s.extraFields[k]) || "").replace(/"/g, '""')}"`)
+    ]);
+    const csv = "\uFEFF" + [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+    a.download = `${config.activeProjectSheet || "exam"}_results.csv`;
+    a.click();
+  }
+
+  function exportEvaluationsCSV() {
+    if (evaluations.length === 0) return alert("ยังไม่มีข้อมูลผลประเมิน");
+    const evKeys = [];
+    evaluations.forEach((ev) => {
+      if (ev.evalData) Object.keys(ev.evalData).forEach((k) => { if (!evKeys.includes(k)) evKeys.push(k); });
+    });
+    const header = ["วันเวลา", "รหัสนักศึกษา", "ชื่อ-นามสกุล", "รหัสเกียรติบัตร", ...evKeys];
+    const rows = evaluations.map((ev) => [
+      `"${ev.timestamp}"`, `="${ev.uniqueId}"`, `"${ev.fullName.replace(/"/g, '""')}"`, `"${ev.certId}"`,
+      ...evKeys.map((k) => `"${String((ev.evalData && ev.evalData[k]) || "").replace(/"/g, '""')}"`)
+    ]);
+    const csv = "\uFEFF" + [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+    a.download = `${config.activeProjectSheet || "evaluation"}_results.csv`;
+    a.click();
+  }
+
+  async function clearSubmissions() {
+    if (!confirm("ต้องการล้างประวัติผลสอบทั้งหมดในชีตปัจจุบันใช่หรือไม่?")) return;
+    setLoading(true, "กำลังล้างผลสอบ...");
+    try {
+      const res = await callBackend({ action: "adminClearSubmissions", pin: adminPinSession });
+      if (!res || !res.ok) throw new Error((res && res.error) || "ล้างข้อมูลไม่สำเร็จ");
+      submissions = [];
+      populateAdminInputs();
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function clearEvaluations() {
+    if (!confirm("ต้องการล้างประวัติผลประเมินทั้งหมดในชีตปัจจุบันใช่หรือไม่?")) return;
+    setLoading(true, "กำลังล้างผลประเมิน...");
+    try {
+      const res = await callBackend({ action: "adminClearEvaluations", pin: adminPinSession });
+      if (!res || !res.ok) throw new Error((res && res.error) || "ล้างข้อมูลไม่สำเร็จ");
+      evaluations = [];
+      populateAdminInputs();
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+</script>
+</body>
+</html>
