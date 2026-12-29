@@ -2442,6 +2442,7 @@
     document.getElementById("adminEvalCount").textContent = evalFields.length;
 
     const hasKey = Boolean(config.geminiApiKey || config.hasGeminiKey);
+    document.getElementById("inlineGeminiKey").classList.toggle("hidden", hasKey);
     document.getElementById("aiKeyStatusHint").textContent = hasKey
       ? "✅ ตั้งค่า Gemini API Key เรียบร้อยแล้ว (หากต้องการเปลี่ยนคีย์ใหม่ให้วางทับได้เลย)"
       : "ยังไม่ได้ตั้งค่าคีย์ AI — วางคีย์ 1 ครั้งเพื่อเปิดใช้งานสร้างอัตโนมัติ";
